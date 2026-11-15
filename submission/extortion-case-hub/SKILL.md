@@ -36,12 +36,13 @@ Never ask for passwords, banking credentials or any contact detail of the extort
 
 - `ug-filesystem` → `file-agent`
 - `ug-filemgr` → `file-agent`
+- `file-workflow` → `file-agent`
 - `ug-photo` → `photo-agent`
 - `ug-knowledge` → `knowledge-agent`
 - `ug-document` → `document-agent`
 - `ug-surveillance` → `security-monitor-agent`
 
-Actions relied on at generation time: `find`, `stat`, `sha256sum`, `mkdir`, `cpmv` with copy type (ug-filesystem); `scan-dedupe`, `mediainfo` (ug-filemgr); `vision-ocr`, `vision-vlm`, `search-picture` with `ocr-contains` (ug-photo); `audio-transcription`, `process-materials`, `save-text` (ug-knowledge); `qa` with the extraction intent and `writing` with the formal style (ug-document); `event-timeline`, `event-evidence` (ug-surveillance).
+Actions relied on at generation time: `find`, `stat`, `sha256sum`, `mkdir`, `cpmv` with copy type (ug-filesystem); `batch-transfer` in copy mode (file-workflow); `scan-dedupe`, `mediainfo` (ug-filemgr); `vision-ocr`, `vision-vlm` (ug-photo); `audio-transcription`, `process-materials`, `save-text` (ug-knowledge); `qa` with the extraction intent and `writing` with the formal style (ug-document); `event-timeline`, `event-evidence` (ug-surveillance).
 
 Read these references when building reports:
 
@@ -50,10 +51,11 @@ Read these references when building reports:
 - [Escalation ladder](references/escalation-ladder.md): the four evidence-based escalation levels.
 - [Synthetic example](references/synthetic-example.md): a complete, synthetic and untested company report.
 - [Validation plan](references/validation-plan.md): test cases with known expected results.
+- [Setup and roles](references/setup-and-roles.md): how the company prepares member folders, phone backup and the route file; read it when the user asks how to start.
 
 # Workflow
 
-The parent Skill only delegates. It never runs CLI actions itself and does not call `cli.invoke`. Every step passes only the real result returned by the upstream step to the downstream step. Before sending a delegation, write the confirmed folders, dates, paths and values as literal text in place of the descriptions used below. Each expert works only inside what the requesting NAS user is allowed to access; if a folder is denied, report it as not accessible and continue with the rest.
+The parent Skill only delegates. It never runs CLI actions itself and must not call `cli.invoke`. Every step passes only the real result returned by the upstream step to the downstream step. Before sending a delegation, write the confirmed folders, dates, paths and values as literal text in place of the descriptions used below. A report covers only the folders the requesting NAS user can access. If an expert reports that a folder is denied, list it as not accessible and continue with the rest; never look for another way to read it.
 
 ## Step 1: inventory and identical files (file-agent, read only)
 
@@ -62,7 +64,7 @@ The parent Skill only delegates. It never runs CLI actions itself and does not c
 - Zero files reported explicitly: say nothing was found for those folders and dates, show what was searched and stop. Do not widen the folders or dates on your own.
 - Empty or unparseable result without an explicit zero: report that the inventory could not be verified and stop.
 - An identical file found in two or more member folders is recorded as a cross-member match (see [Cross-case rules](references/cross-case-rules.md)). Read one copy per group and list every copy in the evidence index.
-- More than 60 images, 60 documents or 20 audio files: process them in batches of that size, in time order, and say so.
+- Large sets: send at most 20 images, 10 audio files or 60 documents per delegation, in time order, and tell the user how many batches there are.
 
 ## Step 2: screenshots and photos (photo-agent, read only)
 
@@ -70,9 +72,9 @@ The parent Skill only delegates. It never runs CLI actions itself and does not c
 
 ## Step 3: voice notes and call memos (knowledge-agent, read only)
 
-`delegate --target knowledge-agent --instruction 'Transcribe exactly these audio files from an extortion case involving bus drivers: the real audio paths returned by the inventory, listed one by one. The spoken language is Spanish, so use the other language option, and separate up to two speakers. Return each transcript with its path, keep the words exactly as spoken including insults and slang, and mark inaudible parts as inaudible instead of guessing. Some files are short memos where a driver describes a threatening phone call right after it happened; transcribe them the same way. Do not save transcripts to the NAS in this step.'`
+`delegate --target knowledge-agent --instruction 'Transcribe exactly these audio files from an extortion case involving bus drivers: the real audio paths returned by the inventory, listed one by one. The spoken language is Spanish, so use the other language option, and separate up to two speakers. Return each transcript with its path and the start time of each segment, keep the words exactly as spoken including insults and slang, and mark inaudible parts as inaudible instead of guessing. Some files are short memos where a driver describes a threatening phone call right after it happened; transcribe them the same way. Do not save transcripts to the NAS in this step.'`
 
-Label memos recorded by a member as **member statement**, separate from threats received directly.
+Label memos recorded by a member as **member statement**, separate from threats received directly. Cite audio excerpts with the segment start time when the expert returns it. If the platform pauses the transcription for approval, wait for it as described under Completion and failure.
 
 ## Step 4: exported chats, documents and the route file (document-agent, read only)
 
@@ -110,14 +112,14 @@ Show the result in the language of the user with a short content warning, and st
 
 Only when the user asks for a formal version of a driver report:
 
-`delegate --target document-agent --instruction 'Write a formal Spanish complaint support document as a new draft copy, using the professional formal style, from the following driver report text without adding facts, removing quotes or changing numbers, dates, hashes or file names: the full driver report built in this conversation. Return the path of the draft copy.'`
+`delegate --target document-agent --instruction 'Write a formal Spanish complaint support document as a new draft copy, using the formal style, from the following driver report text without adding facts, removing quotes or changing numbers, dates, hashes or file names: the full driver report built in this conversation. Return the path of the draft copy.'`
 
 ## Step 9: save and preserve (approval required, optional)
 
 Only after the user agrees and names an output folder:
 
 1. `delegate --target knowledge-agent --instruction 'Save the following Markdown text as a new note with the filename hint extortion-case-report inside the output folder the user named in this conversation. Do not overwrite any existing file and return the verified saved path. Text to save: the full report built in this conversation.'`
-2. `delegate --target file-agent --instruction 'Create a subfolder named original-evidence inside the output folder the user named in this conversation, then copy, never move, each of these original files into it, renaming on conflict instead of overwriting: every real path listed in the evidence index of the report. Then return the SHA-256 checksum of each copy next to the checksum of its original and list any file that failed or whose checksums differ.'`
+2. `delegate --target file-agent --instruction 'Create a subfolder named original-evidence inside the output folder the user named in this conversation, then copy as one approved batch, never move, each of these original files into it, renaming on conflict instead of overwriting: every real path listed in the evidence index of the report. Then return the SHA-256 checksum of each copy next to the checksum of its original and list any file that failed or whose checksums differ.'`
 
 A copy is verified only when both checksums match. A saved note is not proof that it is already searchable in the knowledge index.
 
@@ -142,4 +144,4 @@ Partial results: list separately what was processed, what failed, what is waitin
 
 Empty result: if nothing matches, say so plainly and stop. Do not switch to other folders, dates or similar files on your own.
 
-Safety and privacy: all processing stays on the NAS; never send files, transcripts or indicators to an outside service. Respect the NAS permissions of the requesting user; a driver asking for a company report receives only their own driver report. Never delete or alter originals. Do not advise paying, negotiating or confronting anyone. If the user reports immediate danger, first tell them to contact the police or emergency services, then continue only if they want to.
+Safety and privacy: all processing stays on the NAS; never send files, transcripts or indicators to an outside service. Respect the NAS permissions of the requesting user: a member who can open only their own folder receives only their own driver report, even when they ask for the company report. Never delete or alter originals. Do not advise paying, negotiating or confronting anyone. If the user reports immediate danger, first tell them to contact the police or emergency services, then continue only if they want to.
