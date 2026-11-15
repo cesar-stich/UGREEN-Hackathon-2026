@@ -227,25 +227,15 @@ def build(entrant):
                                      "in the Skill package (references/synthetic-example.md).", cap)]))
     S.append(Paragraph("Third-party components, licenses and data flows", h))
     S.append(Paragraph(
-        "The Skill package contains only original Markdown files (SKILL.md and six files under references/). "
+        "The Skill package contains only original Markdown files (SKILL.md and seven files under references/). "
         "It includes no third-party code, SDKs, APIs, models, media or datasets. At run time it uses only the "
         "registered UGREEN AI NAS experts and the NAS local AI model. External services: none. Data flows outside "
         "the NAS: none; reports and copies stay on the NAS until a person decides to hand them over. "
         "Development tools: the official UGREEN Skill Developer Package (Uliya Skill Kit 0.7.7) with its static "
-        "checker, and an AI coding assistant for drafting. All example data in the package is synthetic.", small))
-    S.append(Paragraph("Sources for the figures cited in answer 2", h))
-    for s in [
-        "INEI, with National Police data: 26,585 extortion complaints in Peru in 2025 (22,361 in 2024). Reported by "
-        "Exitosa Noticias: exitosanoticias.pe/actualidad/jefe-inei-2025-registraron-mas-26-mil-denuncias-extorsion-n167302",
-        "Martin Ojeda, general manager of the interprovincial transport association, broadcast interview: about 400 urban transport companies "
-        "in Lima and Callao, about 80% subject to extortion, more than half by one or two extortion groups and some by "
-        "four or five. youtube.com/watch?v=Ahr0m3FadFI",
-        "Hector Vargas, president of the Coordinadora de Empresas de Transporte Urbano, interview on Exitosa: transport "
-        "companies in Lima and Callao extorted by two or three gangs at once. youtube.com/watch?v=E5_o4FhE3AA",
-        "The problem description is based on these official statistics and published interviews with transport "
-        "association leaders and drivers. No interviews were conducted by the entrant for Round 1.",
-    ]:
-        S.append(Paragraph("&bull;&nbsp; " + s, small))
+        "checker, and an AI coding assistant for drafting. All example data in the package is synthetic. "
+        "Third-party information: the statistics in answer 2 come from INEI (reported by Exitosa Noticias) and "
+        "from broadcast interviews with transport leaders Martin Ojeda and Hector Vargas; the full source list "
+        "is in references/peru-context.md inside the package.", small))
 
     def footer(c, d):
         c.setFont("LS", 7.5); c.setFillColor(MUTED)

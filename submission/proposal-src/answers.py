@@ -13,7 +13,7 @@ ANSWERS = [
  ("6. UGREEN AI NAS capabilities and workflow steps",
   "file-agent: inventory, cross-folder duplicates, SHA-256, approved copy (steps 1, 6, 9). photo-agent: OCR, image description (2). knowledge-agent: Spanish transcription, saving, reading indicator files (3, 9, 10). document-agent: cited chat extraction, formal draft (4, 8). security-monitor-agent: optional depot camera events (5). Accounts, permissions and phone backup are native NAS features."),
  ("7. Technical approach",
-  "SKILL.md plus six references. The parent only delegates instructions and passes real results downstream. Inputs: mode, folders, period, optional route file. Reads precede writes; writes need platform approval. All delegation states, empty and partial results are handled. Only the NAS local AI model is used. Reports default to pseudonyms and respect folder permissions."),
+  "SKILL.md plus seven references. The parent only delegates instructions and passes real results downstream. Inputs: mode, folders, period, optional route file. Reads precede writes; writes need platform approval. All delegation states, empty and partial results are handled. Only the NAS local AI model is used. Reports default to pseudonyms and respect folder permissions."),
  ("8. Current development status",
   "Implemented: full package passing the official checker (0 errors, 0 warnings), with match rules, escalation ladder and synthetic example. Not implemented: nothing has run on a NAS. Pending validation: transcription quality, batching, approval flows, cameras."),
  ("9. Final validation plan",

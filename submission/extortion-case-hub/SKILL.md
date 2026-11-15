@@ -51,6 +51,7 @@ Read these references when building reports:
 - [Escalation ladder](references/escalation-ladder.md): the four evidence-based escalation levels.
 - [Synthetic example](references/synthetic-example.md): a complete, synthetic and untested company report.
 - [Validation plan](references/validation-plan.md): test cases with known expected results.
+- [Problem context](references/peru-context.md): background on cupo extortion of public transport in Peru, for readers outside the country.
 - [Setup and roles](references/setup-and-roles.md): how the company prepares member folders, phone backup and the route file; read it when the user asks how to start.
 
 # Workflow
