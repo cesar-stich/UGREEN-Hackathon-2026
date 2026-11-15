@@ -214,7 +214,7 @@ def build(entrant):
     S.append(Spacer(1, 4))
     who = f"Entrant: {entrant} (individual entry)" if entrant else "Individual entry"
     S.append(Paragraph(f"Round 1 proposal &nbsp;|&nbsp; "
-                       f"Track: Open Innovation &nbsp;|&nbsp; Skill name: extortion-case-hub &nbsp;|&nbsp; {who}", meta))
+                       f"Track: Automate Your Workflow &nbsp;|&nbsp; Skill name: extortion-case-hub &nbsp;|&nbsp; {who}", meta))
     S.append(Spacer(1, 6))
     S.append(Image(p1, width=w1, height=h1))
     S.append(Paragraph("Figure 1. Workflow: from the phones of drivers to hash-verified reports, entirely on the company NAS.", cap))

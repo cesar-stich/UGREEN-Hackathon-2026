@@ -9,7 +9,7 @@ Plazo: **domingo 15 nov 2026, 11:45 pm hora del Pacífico = lunes 16 nov, 1:45 a
 | PDF de la propuesta | `Extortion-Case-Hub_Round1-Proposal.pdf` |
 | ZIP de la Skill (Initial Skill Package) | `extortion-case-hub.zip` |
 
-Categoría: **Open Innovation**. Todo el formulario va en inglés.
+Categoría: **Automate Your Workflow**. Todo el formulario va en inglés.
 
 ## Textos listos para pegar en Devpost
 
