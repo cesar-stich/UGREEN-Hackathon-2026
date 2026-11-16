@@ -1,0 +1,185 @@
+{
+ "dur": 138.527313,
+ "sents": [
+  {
+   "text": "A bus driver in Lima gets a voice note: pay a daily fee, or we burn your bus.",
+   "para": 0,
+   "t0": 0.0,
+   "t1": 5.81
+  },
+  {
+   "text": "He is afraid.",
+   "para": 0,
+   "t0": 5.81,
+   "t1": 7.0
+  },
+  {
+   "text": "So he deletes it.",
+   "para": 0,
+   "t0": 7.0,
+   "t1": 8.6
+  },
+  {
+   "text": "This is the cupo, protection money.",
+   "para": 1,
+   "t0": 8.6,
+   "t1": 11.43
+  },
+  {
+   "text": "Peru recorded over twenty-six thousand extortion complaints in 2025.",
+   "para": 1,
+   "t0": 11.43,
+   "t1": 16.57
+  },
+  {
+   "text": "Transport leaders say about eighty percent of the roughly four hundred bus companies in Lima and Callao are extorted, often by several gangs at once.",
+   "para": 1,
+   "t0": 16.57,
+   "t1": 25.7
+  },
+  {
+   "text": "The evidence is scattered across drivers' phones, the numbers are disposable, and the police receive loose files they cannot verify or connect.",
+   "para": 1,
+   "t0": 25.7,
+   "t1": 34.09
+  },
+  {
+   "text": "Extortion Case Hub is an AI Skill for the UGREEN AI NAS that a bus company keeps at its depot.",
+   "para": 2,
+   "t0": 34.09,
+   "t1": 40.32
+  },
+  {
+   "text": "Drivers back up threats, screenshots and payment captures into private folders.",
+   "para": 2,
+   "t0": 40.32,
+   "t1": 45.36
+  },
+  {
+   "text": "The Skill reads them and turns them into reports that can be verified.",
+   "para": 2,
+   "t0": 45.36,
+   "t1": 49.22
+  },
+  {
+   "text": "It works through five NAS experts, all read-only on the originals.",
+   "para": 3,
+   "t0": 49.22,
+   "t1": 53.89
+  },
+  {
+   "text": "One inventories files and finds identical copies.",
+   "para": 3,
+   "t0": 53.89,
+   "t1": 57.37
+  },
+  {
+   "text": "One reads screenshots.",
+   "para": 3,
+   "t0": 57.37,
+   "t1": 59.14
+  },
+  {
+   "text": "One transcribes Spanish voice notes.",
+   "para": 3,
+   "t0": 59.14,
+   "t1": 61.55
+  },
+  {
+   "text": "One reads chats and the route file.",
+   "para": 3,
+   "t0": 61.55,
+   "t1": 63.73
+  },
+  {
+   "text": "And one can link depot camera events.",
+   "para": 3,
+   "t0": 63.73,
+   "t1": 66.37
+  },
+  {
+   "text": "Every file gets a SHA-256 fingerprint, and nothing leaves the NAS.",
+   "para": 3,
+   "t0": 66.37,
+   "t1": 71.94
+  },
+  {
+   "text": "For each driver, it builds a report for the police complaint: a timeline with verbatim threats, an escalation level from one to four, cupos paid, and the full evidence index.",
+   "para": 4,
+   "t0": 71.94,
+   "t1": 82.59
+  },
+  {
+   "text": "For the company, it shows matches between drivers: the same collection account, the same file, the same alias, graded strong or medium.",
+   "para": 5,
+   "t0": 82.59,
+   "t1": 91.16
+  },
+  {
+   "text": "Chatbots need evidence uploaded to a cloud, and police portals receive complaints without connecting them.",
+   "para": 5,
+   "t0": 91.16,
+   "t1": 97.06
+  },
+  {
+   "text": "This Skill links cases through what extortioners cannot easily change, not their disposable phone numbers.",
+   "para": 5,
+   "t0": 97.06,
+   "t1": 103.54
+  },
+  {
+   "text": "And an anonymized indicator file lets other companies cross-check.",
+   "para": 5,
+   "t0": 103.54,
+   "t1": 107.5
+  },
+  {
+   "text": "It has hard limits.",
+   "para": 6,
+   "t0": 107.5,
+   "t1": 109.08
+  },
+  {
+   "text": "It never names suspects, never contacts anyone, never advises paying, and never files the complaint.",
+   "para": 6,
+   "t0": 109.08,
+   "t1": 115.71
+  },
+  {
+   "text": "A match is a verifiable fact, not a conclusion.",
+   "para": 6,
+   "t0": 115.71,
+   "t1": 119.17
+  },
+  {
+   "text": "That judgment belongs to the police and the prosecutor.",
+   "para": 6,
+   "t0": 119.17,
+   "t1": 122.28
+  },
+  {
+   "text": "The NAS is what makes this possible: private local storage, permissions, and local AI, with no cloud.",
+   "para": 7,
+   "t0": 122.28,
+   "t1": 129.53
+  },
+  {
+   "text": "Today the Skill passes the official validator.",
+   "para": 7,
+   "t0": 129.53,
+   "t1": 132.41
+  },
+  {
+   "text": "It has not yet run on a real NAS, and testing it there is the next step.",
+   "para": 7,
+   "t0": 132.41,
+   "t1": 137.11
+  },
+  {
+   "text": "Thank you for watching.",
+   "para": 7,
+   "t0": 137.11,
+   "t1": 138.13
+  }
+ ]
+}

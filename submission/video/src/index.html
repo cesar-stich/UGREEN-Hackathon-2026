@@ -1,0 +1,235 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--p:#0b0b0e;--p2:#111116;--ln:#2a2a33;--t:#f2f2f5;--m:#9b9ba8;--d:#6a6a77;--red:#ff4d4f;--amb:#ffb020;--org:#ff7a3d;--sky:#5aa9ff;--grn:#35d08a}
+html,body{width:1280px;height:720px;background:#000;overflow:hidden;font-family:Inter,Helvetica,Arial,sans-serif;color:var(--t)}
+.abs{position:absolute}.mono{font-family:"JetBrains Mono",monospace}
+#c3d{position:absolute;left:0;top:0;width:1280px;height:720px}
+#glow{position:absolute;inset:0;background:radial-gradient(700px 420px at 85% 100%,rgba(255,77,79,.16),transparent 65%),radial-gradient(600px 400px at 0% 0%,rgba(90,169,255,.08),transparent 65%)}
+#vign{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%),linear-gradient(transparent 70%,rgba(0,0,0,.55))}
+.scene{position:absolute;inset:0;opacity:0}
+.card{background:rgba(11,11,14,.84);border:1px solid var(--ln);border-radius:14px;padding:16px 20px;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+.stat b{display:block;font-size:60px;line-height:1.05;letter-spacing:-2px}.stat span{font-size:17px;color:#c4c4cf;line-height:1.35;display:block;margin-top:4px}.stat i{font-style:normal;font-size:11px;color:var(--d);display:block;margin-top:8px;letter-spacing:.3px}
+.chip{display:flex;align-items:center;gap:12px;background:rgba(11,11,14,.86);border:1px solid var(--ln);border-radius:12px;padding:13px 16px;font-size:18px;margin-bottom:12px}
+.chip em{width:10px;height:10px;border-radius:2px;background:var(--red);box-shadow:0 0 12px var(--red);flex:none}
+.lab{color:var(--red);font-size:15px;font-weight:700;letter-spacing:.6px;background:rgba(0,0,0,.6);border:1px solid rgba(255,77,79,.5);padding:6px 12px;border-radius:8px;white-space:nowrap}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:10px;letter-spacing:.4px}
+.hd{position:absolute;left:0;right:0;text-align:center}
+.agent{position:absolute;width:216px;height:196px;background:var(--p2);border:1px solid var(--ln);border-radius:14px;padding:18px}
+.agent .ic{width:38px;height:38px;border-radius:10px;background:rgba(90,169,255,.14);display:grid;place-items:center;margin-bottom:10px}
+.agent svg{width:25px;height:25px;stroke:var(--sky);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.agent h4{font-size:19px;margin-bottom:3px}.agent .ag{font-size:11px;color:var(--sky);margin-bottom:7px}.agent p{font-size:13.5px;line-height:1.35;color:var(--m)}
+.imgf{position:absolute;left:50px;top:30px;width:870px;height:580px;border-radius:14px;overflow:hidden;border:1px solid var(--ln);box-shadow:0 24px 70px rgba(0,0,0,.8)}
+.imgf img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:50% 40%}
+.rcol{position:absolute;left:950px;width:290px}
+.rc{background:rgba(17,17,22,.95);border:1px solid var(--ln);border-radius:12px;padding:12px 15px;margin-bottom:10px;font-size:16px;line-height:1.3}
+.rc small{display:block;font-size:11px;letter-spacing:1.2px;color:var(--d);margin-bottom:3px;font-weight:700}
+.nev{position:absolute;left:340px;width:600px;font-size:34px;font-weight:700;display:flex;align-items:center;gap:20px}
+.nev i{width:44px;height:44px;border-radius:50%;background:rgba(255,77,79,.16);color:var(--red);display:grid;place-items:center;font-style:normal;font-size:24px;flex:none}
+.pil{position:absolute;top:150px;width:276px;height:150px;background:var(--p2);border:1px solid var(--ln);border-radius:14px;padding:22px;font-size:25px;font-weight:700;line-height:1.2}
+.pil small{display:block;font-size:11px;letter-spacing:1.4px;color:var(--sky);margin-bottom:12px;font-weight:700}
+#sub{position:absolute;left:0;right:0;bottom:34px;text-align:center;opacity:0}
+#sub span{display:inline-block;max-width:1000px;font-size:25px;font-weight:600;line-height:1.35;background:rgba(0,0,0,.66);padding:7px 16px;border-radius:9px}
+#top{position:absolute;left:34px;top:24px;font-size:12px;letter-spacing:2.2px;color:var(--m);font-weight:700}
+#tag{position:absolute;right:34px;top:24px;font-size:11px;letter-spacing:1.2px;color:var(--amb);border:1px solid rgba(255,176,32,.4);padding:4px 10px;border-radius:12px;background:rgba(0,0,0,.4)}
+</style></head><body>
+<canvas id="c3d" width="1280" height="720"></canvas><div id="glow"></div><div id="vign"></div>
+
+<!-- 3D overlays -->
+<div id="vn" class="abs card" style="left:780px;top:200px;width:410px;opacity:0">
+ <div style="display:flex;align-items:center;gap:14px"><div id="vnp" style="width:42px;height:42px;border-radius:50%;background:var(--sky);display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="#000"><path d="M7 4v16l13-8z"/></svg></div>
+ <div id="wave" style="display:flex;align-items:center;gap:3px;height:44px;flex:1"></div><span class="mono" style="font-size:13px;color:var(--m)">0:18</span></div>
+ <div id="vnl" style="margin-top:10px;font-size:13px;color:var(--d)">Unknown number · voice note</div></div>
+<div id="st1" class="abs card stat" style="left:56px;top:90px;width:420px;opacity:0"><b id="n1">0</b><span>extortion complaints in Peru, 2025</span><i>INEI with National Police data, via Exitosa Noticias</i></div>
+<div id="st2" class="abs card stat" style="left:56px;top:262px;width:420px;opacity:0"><b style="color:var(--red)">~80%</b><span>of about 400 bus companies in Lima and Callao are extorted, often by several gangs</span><i>Transport leaders in broadcast interviews</i></div>
+<div id="chips" class="abs" style="left:790px;top:130px;width:430px">
+ <div class="chip" style="opacity:0"><em></em>Evidence scattered on personal phones</div>
+ <div class="chip" style="opacity:0"><em></em>Disposable phone numbers</div>
+ <div class="chip" style="opacity:0"><em></em>Loose files, no proof of integrity</div></div>
+<div id="lab" class="abs lab" style="opacity:0">4 INCIDENTS · STOP 12 → STOP 13</div>
+<div id="rt" class="abs mono" style="left:34px;top:48px;font-size:12px;color:var(--d);opacity:0">LINE 47 (SYNTHETIC) · 20 STOPS</div>
+
+<div id="evi" class="abs card" style="left:800px;top:352px;width:372px;padding:10px;opacity:0"><div style="font-size:10.5px;letter-spacing:1.3px;color:var(--d);font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between"><span>EVIDENCE PHOTO</span><span style="color:var(--amb)">SYNTHETIC</span></div><canvas id="evc" width="352" height="214" style="border-radius:8px;display:block"></canvas><div style="margin-top:8px;font-size:14px;display:flex;align-items:center;gap:10px"><span class="pill L4">4 · PHYSICAL ACT</span><span style="color:var(--m)">Impact on a windshield</span></div></div>
+<!-- P3 -->
+<div class="scene" id="s3">
+ <div class="hd" style="top:60px"><div id="s3t" style="font-size:64px;font-weight:700;letter-spacing:-2px">Extortion Case <span style="color:var(--red)">Hub</span></div><div style="font-size:21px;color:var(--m);margin-top:6px">An AI Skill for the UGREEN AI NAS</div></div>
+ <svg id="nas" class="abs" style="left:500px;top:250px" width="280" height="220" viewBox="0 0 280 220"><rect x="10" y="10" width="260" height="190" rx="18" fill="#0d0d12" stroke="#34343f" stroke-width="2"/>
+  <g stroke="#2a2a33" stroke-width="2"><rect x="30" y="34" width="220" height="30" rx="6" fill="#111118"/><rect x="30" y="76" width="220" height="30" rx="6" fill="#111118"/><rect x="30" y="118" width="220" height="30" rx="6" fill="#111118"/></g>
+  <circle cx="232" cy="49" r="4" fill="#35d08a"/><circle cx="232" cy="91" r="4" fill="#35d08a"/><circle cx="232" cy="133" r="4" fill="#5aa9ff"/>
+  <text x="140" y="182" fill="#9b9ba8" font-size="13" text-anchor="middle" font-family="Inter" letter-spacing="2">UGREEN AI NAS</text></svg>
+ <div id="nasl" class="abs" style="left:500px;top:480px;width:280px;text-align:center;font-size:15px;color:var(--m)">Company NAS · bus depot<br><span style="color:var(--sky)">private member folders</span></div>
+ <div id="phones"></div><div id="flies"></div><div id="docs"></div>
+</div>
+<!-- P4 -->
+<div class="scene" id="s4">
+ <div class="hd" style="top:42px"><div style="font-size:38px;font-weight:700;letter-spacing:-1px">Five NAS experts</div><div style="font-size:18px;color:var(--m);margin-top:6px">All read-only on the original files</div></div>
+ <div id="bnd" class="abs" style="left:40px;top:150px;width:1200px;height:482px;border:2px dashed rgba(90,169,255,.45);border-radius:22px;opacity:0"></div>
+ <div id="bndl" class="abs mono" style="left:70px;top:138px;background:#000;padding:0 12px;font-size:13px;letter-spacing:1.5px;color:var(--sky);opacity:0">ON-DEVICE · NOTHING LEAVES THE NAS</div>
+ <div id="ags"></div>
+ <div id="hs" class="abs" style="left:700px;top:410px;width:520px;opacity:0"></div>
+ <div id="chat" class="abs" style="left:68px;top:405px;width:600px;opacity:0"><div style="background:#0b141a;border:1px solid #1f2c34;border-radius:14px;padding:12px 14px 14px"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:13px;color:#aebac1"><span style="width:24px;height:24px;border-radius:50%;background:#52616a;display:inline-block"></span>Unknown number<span class="mono" style="margin-left:auto;font-size:11px;color:var(--d)">SYNTHETIC CHAT</span></div><div id="bubs"></div></div></div>
+ <div id="ocr" class="abs" style="left:700px;top:405px;width:520px;opacity:0"></div>
+</div>
+<!-- P5 -->
+<div class="scene" id="s5"><div class="imgf"><img id="i5" src="g2.png"></div><div class="rcol" id="r5" style="top:60px"></div></div>
+<!-- P6 -->
+<div class="scene" id="s6"><div class="imgf"><img id="i6" src="g3.png"></div><div class="rcol" id="r6" style="top:34px"></div></div>
+<!-- P7 -->
+<div class="scene" id="s7"><div class="hd" style="top:60px"><div style="font-size:44px;font-weight:700;letter-spacing:-1px">Hard limits</div></div><div id="nv"></div>
+ <div id="fact" class="hd" style="top:500px;font-size:38px;font-weight:700;letter-spacing:-1px;opacity:0">A match is a verifiable <span style="color:var(--sky)">fact</span>, not a conclusion.</div>
+ <div id="judg" class="hd" style="top:565px;font-size:21px;color:var(--m);opacity:0">That judgment belongs to the police and the prosecutor.</div></div>
+<!-- P8 -->
+<div class="scene" id="s8">
+ <div id="s8a"><div class="hd" style="top:60px"><div style="font-size:44px;font-weight:700;letter-spacing:-1px">Why the NAS</div></div><div id="pil"></div>
+ <div id="val" class="abs" style="left:240px;top:380px;width:800px;opacity:0"><div class="card" style="display:flex;align-items:center;gap:16px;border-color:rgba(53,208,138,.5)"><div style="width:36px;height:36px;border-radius:50%;background:rgba(53,208,138,.18);color:var(--grn);display:grid;place-items:center;font-size:20px">✓</div><div style="font-size:21px">Passes the official Skill validator<span class="mono" style="color:var(--grn);font-size:14px;margin-left:12px">0 ERRORS · 0 WARNINGS</span></div></div></div>
+ <div id="hon" class="abs" style="left:240px;top:460px;width:800px;opacity:0"><div class="card" style="border-color:rgba(255,176,32,.5)"><div style="font-size:12px;letter-spacing:1.4px;color:var(--amb);font-weight:700;margin-bottom:6px">HONEST STATUS</div><div style="font-size:21px;line-height:1.35">Not yet run on a real NAS.<br><span style="color:var(--m);font-size:18px">Next step: test it on the UGREEN AI NAS.</span></div></div></div></div>
+ <div id="end" class="hd" style="top:250px;opacity:0"><div style="font-size:76px;font-weight:700;letter-spacing:-3px">Extortion Case <span style="color:var(--red)">Hub</span></div><div style="font-size:28px;color:var(--m);margin-top:12px">Thank you for watching</div></div>
+</div>
+<div id="top">UGREEN AI NAS SKILL · AUTOMATE YOUR WORKFLOW</div><div id="tag">ILLUSTRATIVE ANIMATION · SYNTHETIC DATA</div>
+<div id="sub"><span></span></div>
+
+<script type="module">
+import {create} from './scene3d.js';
+const TL=await (await fetch('timeline.json')).json(); const S=TL.sents; const DUR=TL.dur; const LEAD=0.4;
+const T=i=>S[i].t0,E=i=>S[i].t1;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)); const sm=x=>{x=clamp(x);return x*x*(3-2*x)}; const ramp=(t,a,b)=>sm((t-a)/(b-a));
+const tf=(i,ph,lead=0.1)=>{const s=S[i];const k=s.text.toLowerCase().indexOf(ph.toLowerCase());return s.t0+(s.t1-s.t0)*(k<0?0:k/s.text.length)-lead;};
+const $=id=>document.getElementById(id);
+const setO=(el,o,x=0,y=0,sc=1)=>{el.style.opacity=o;el.style.transform=`translate(${x}px,${y}px) scale(${sc})`;};
+const rise=(el,t,a,dur=.6,dy=22)=>{const p=ramp(t,a,a+dur);setO(el,p,0,(1-p)*dy);};
+const g3=create($('c3d'));
+// evidence canvas
+(function(){const c=$('evc'),x=c.getContext('2d');
+ const g=x.createLinearGradient(0,0,0,214);g.addColorStop(0,'#59616b');g.addColorStop(1,'#2a2f36');x.fillStyle=g;x.fillRect(0,0,352,214);
+ x.fillStyle='#16191e';x.beginPath();x.moveTo(26,34);x.lineTo(326,34);x.lineTo(346,200);x.lineTo(6,200);x.closePath();x.fill();
+ const gg=x.createLinearGradient(0,40,0,196);gg.addColorStop(0,'#6f8396');gg.addColorStop(1,'#34424f');x.fillStyle=gg;x.beginPath();x.moveTo(40,44);x.lineTo(312,44);x.lineTo(330,190);x.lineTo(22,190);x.closePath();x.fill();
+ x.fillStyle='rgba(255,255,255,.10)';x.beginPath();x.moveTo(60,44);x.lineTo(110,44);x.lineTo(70,190);x.lineTo(30,190);x.closePath();x.fill();
+ x.fillStyle='#120d05';x.fillRect(110,8,132,20);x.fillStyle='#ffb347';x.font='700 13px Inter';x.textAlign='center';x.fillText('LÍNEA 47',176,23);
+ function cracks(cx,cy,s,lw){x.strokeStyle='rgba(235,242,250,.85)';x.lineWidth=lw;let sd=5;const rr=()=>{sd=(sd*16807)%2147483647;return (sd-1)/2147483646;};
+  for(let i=0;i<13;i++){const a=i/13*6.283+rr()*.3,len=(20+rr()*46)*s;let px=cx,py=cy;x.beginPath();x.moveTo(px,py);for(let k=1;k<=4;k++){const d=len*k/4;px=cx+Math.cos(a+(rr()-.5)*.25)*d;py=cy+Math.sin(a+(rr()-.5)*.25)*d;x.lineTo(px,py);}x.stroke();}
+  for(const rad of[10,19,30]){x.beginPath();for(let i=0;i<=10;i++){const a=i/10*6.283,d=rad*s*(.85+rr()*.3);const px=cx+Math.cos(a)*d,py=cy+Math.sin(a)*d;i?x.lineTo(px,py):x.moveTo(px,py);}x.stroke();}
+  x.fillStyle='#0b0d10';x.beginPath();x.arc(cx,cy,3.2*s,0,6.283);x.fill();}
+ cracks(220,104,1,1);
+ x.save();x.beginPath();x.arc(88,142,62,0,6.283);x.clip();x.fillStyle='#4a5a69';x.fillRect(0,60,200,200);x.save();x.translate(88-220*2.3,142-104*2.3);x.scale(2.3,2.3);cracks(220,104,1,.9);x.restore();x.restore();
+ x.strokeStyle='#ff7a3d';x.lineWidth=4;x.beginPath();x.arc(88,142,62,0,6.283);x.stroke();
+ x.lineWidth=2;x.beginPath();x.moveTo(140,128);x.lineTo(214,104);x.stroke();
+})();
+// waveform
+const wave=$('wave');const bars=[];for(let i=0;i<34;i++){const b=document.createElement('i');b.style.cssText='display:block;width:4px;border-radius:2px;background:var(--sky);height:20px';wave.appendChild(b);bars.push(b);}
+// P3 build
+const phones=[['Driver A',230],['Driver B',360],['Driver C',490]];
+$('phones').innerHTML=phones.map((p,i)=>`<div class="abs" id="ph${i}" style="left:110px;top:${p[1]-48}px;opacity:0"><div style="width:62px;height:100px;border:2px solid #3a3a46;border-radius:12px;background:#0d0d12;position:relative"><div style="position:absolute;left:20px;top:6px;width:20px;height:4px;border-radius:2px;background:#2a2a33"></div></div><div style="margin-top:6px;font-size:13px;color:var(--m);width:80px;margin-left:-9px;text-align:center">${p[0]}</div></div>`).join('');
+$('flies').innerHTML=Array.from({length:9},(_,k)=>`<div class="abs mono" id="fl${k}" style="font-size:12px;padding:4px 9px;border-radius:9px;background:#13131a;border:1px solid var(--ln);opacity:0;white-space:nowrap"></div>`).join('');
+const fk=['voice note','screenshot','payment'];const fcol=['var(--sky)','var(--amb)','var(--grn)'];
+$('docs').innerHTML=['Driver report','Company report'].map((n,i)=>`<div class="abs" id="dc${i}" style="left:960px;top:${250+i*130}px;opacity:0;width:190px"><div class="card" style="padding:14px 16px;display:flex;align-items:center;gap:12px"><div style="width:34px;height:42px;border:2px solid #4a4a58;border-radius:6px;position:relative"><div style="position:absolute;left:5px;right:5px;top:9px;height:2px;background:#4a4a58;box-shadow:0 7px 0 #4a4a58,0 14px 0 #4a4a58"></div></div><div style="font-size:16px;font-weight:600;line-height:1.2">${n}<div style="font-size:12px;color:var(--grn);margin-top:3px">✓ hash-verified</div></div></div></div>`).join('')+`<div id="arr" class="abs" style="left:790px;top:358px;width:150px;height:3px;background:linear-gradient(90deg,transparent,var(--sky));opacity:0"></div>`;
+// P4 build
+const AG=[['Inventory','file-agent','Lists every file and finds identical copies','M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z'],
+['Screenshots','photo-agent','OCR of chats and payment captures','M3 5h18v14H3zM8 11a2 2 0 1 0 0-.1M21 16l-5-5-8 8'],
+['Voice notes','knowledge-agent','Verbatim Spanish transcripts','M9 3h6v11H9zM5 11a7 7 0 0 0 14 0M12 18v3'],
+['Chats & route','document-agent','Reads exported chats and the route file','M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6'],
+['Depot cameras','security-monitor-agent','Optional: links camera events to incidents','M3 8l12-3 2 8-12 3zM17 9l4-1v7l-4-1']];
+$('ags').innerHTML=AG.map((a,i)=>`<div class="agent" id="ag${i}" style="left:${68+i*232}px;top:185px;opacity:0${i==4?';border-style:dashed':''}"><div class="ic"><svg viewBox="0 0 24 24"><path d="${a[3]}"/></svg></div><h4>${a[0]}</h4><div class="ag mono">${a[1]}</div><p>${a[2]}</p></div>`).join('');
+const HS=[['IMG_B_009.jpg','5f2c…e91a'],['PAY_B_001.png','3d90…a6f2'],['PTT_A_003.opus','a3f9…c41e']];
+$('hs').innerHTML=HS.map((h,i)=>`<div class="mono" id="h${i}" style="display:block;margin-bottom:12px;width:520px;padding:12px 14px;border:1px solid var(--ln);border-radius:10px;background:#0d0d12;font-size:13px;opacity:0"><span style="color:var(--m)">${h[0]}</span><br><span style="color:var(--sky)">SHA-256 ${h[1]}</span></div>`).join('');
+const BU=[['Mañana pasa el cobrador. <b style="background:rgba(255,176,32,.28);border-radius:3px;padding:0 2px">S/ 20</b> por unidad, <b style="background:rgba(90,169,255,.28);border-radius:3px;padding:0 2px">cada lunes</b>.','L1','1 · DEMAND'],['Sabemos tu placa y a qué hora sales.','L2','2 · PERSONAL PRESSURE'],['Si no pagas el lunes, quemamos la unidad.<br><span style="color:#ff8f8f"><b style="background:rgba(255,77,79,.25);border-radius:3px;padding:0 2px">— los sinteticos del norte</b></span>','L3','3 · VIOLENCE THREAT']];
+$('bubs').innerHTML=BU.map((b,i)=>`<div id="bu${i}" style="display:flex;align-items:center;gap:10px;margin-bottom:7px;opacity:0"><div style="background:#202c33;border-radius:10px;padding:8px 12px;font-size:15px;line-height:1.3;color:#e9edef;max-width:380px">${b[0]}</div><span class="pill ${b[1]}">${b[2]}</span></div>`).join('');
+const OC=[['PHONE','+00 000 000 000 (unreliable)'],['AMOUNT','S/ 20 per bus per day'],['DEADLINE','Every Monday'],['ALIAS','los sinteticos del norte']];
+$('ocr').innerHTML=`<div style="font-size:11px;letter-spacing:1.4px;color:var(--d);font-weight:700;margin-bottom:8px">READ FROM THE SCREENSHOT</div>`+OC.map((o,i)=>`<div id="oc${i}" class="mono" style="display:flex;gap:14px;padding:8px 12px;border:1px solid var(--ln);border-radius:9px;background:#0d0d12;margin-bottom:8px;font-size:13px;opacity:0"><span style="width:84px;color:var(--sky)">${o[0]}</span><span>${o[1]}</span></div>`).join('');
+// P5 / P6 right columns
+$('r5').innerHTML=`<div class="rc" id="r5h" style="background:none;border:0;padding:0 0 6px"><small style="font-size:12px;color:var(--sky)">DRIVER REPORT</small><span style="font-size:24px;font-weight:700;line-height:1.2">Ready for the police complaint</span></div>`+['Timeline · verbatim threats','Escalation level 1 to 4','Cupos paid','SHA-256 evidence index'].map((x,i)=>`<div class="rc" id="r5${i}" style="opacity:0"><small>0${i+1}</small>${x}</div>`).join('');
+$('r6').innerHTML=`<div id="r6a" style="opacity:0"><small style="font-size:12px;letter-spacing:1.2px;color:var(--d);font-weight:700;display:block;margin-bottom:8px">COMPANY REPORT · MATCHES</small>
+<div class="rc"><span class="pill" style="background:rgba(255,77,79,.16);color:var(--red)">STRONG</span> Same account · same file</div><div class="rc"><span class="pill" style="background:rgba(255,176,32,.14);color:var(--amb)">MEDIUM</span> Same alias</div></div>
+<div class="rc" id="r6b" style="opacity:0"><small>CHATBOTS</small><span style="color:var(--red)">✕</span> Evidence uploaded to a cloud</div>
+<div class="rc" id="r6c" style="opacity:0"><small>POLICE PORTALS</small><span style="color:var(--red)">✕</span> Receive complaints, do not connect them</div>
+<div class="rc" id="r6d" style="opacity:0;border-color:rgba(53,208,138,.55)"><small style="color:var(--grn)">EXTORTION CASE HUB</small><span style="color:var(--grn)">✓</span> Links accounts, files and aliases</div>
+<div class="rc" id="r6e" style="opacity:0"><small>FOR OTHER COMPANIES</small>Anonymized indicator file</div>`;
+// P7 build
+const NV=['Never names suspects','Never contacts anyone','Never advises paying','Never files the complaint'];
+$('nv').innerHTML=NV.map((x,i)=>`<div class="nev" id="nv${i}" style="top:${150+i*78}px;opacity:0"><i>✕</i>${x}</div>`).join('');
+// P8 build
+const PL=[['PRIVATE','Local storage'],['ACCESS','Permissions'],['AI','Runs locally'],['ZERO','Cloud']];
+$('pil').innerHTML=PL.map((p,i)=>`<div class="pil" id="pl${i}" style="left:${44+i*300}px;opacity:0"><small>${p[0]}</small>${p[1]}</div>`).join('');
+// cues
+const cues=[];S.forEach((s,i)=>{const parts=s.text.length>72?s.text.split(/(?<=[,:])\s+/):[s.text];const tot=parts.reduce((a,p)=>a+p.length,0);let a=s.t0;parts.forEach(p=>{const d=(s.t1-s.t0)*p.length/tot;cues.push({t0:a,t1:a+d,text:p});a+=d;});});
+let lastCue=-1;
+const sc=(a,b,fo=true)=>ramp(window._t,a-.3,a+.3)*(fo?1-ramp(window._t,b-.3,b+.3):1);
+function setScene(el,a,b,fo=true){setO(el,ramp(window._t,a-.35,a+.35)*(fo?1-ramp(window._t,b-.35,b+.35):1));}
+window.ready=Promise.resolve();
+window.totalDur=DUR+LEAD+1.6;
+window.renderFrame=function(tv){
+  const t=tv-LEAD; window._t=t;
+  // ---- 3D
+  const v3=1-ramp(t,T(7)-.25,T(7)+.15);
+  $('c3d').style.opacity=v3;
+  if(v3>0.001){
+    const L=g3.render(Math.max(0,t),{inc0:T(4),extra0:T(5),extra1:T(5)+7});
+    // voice card
+    const vn=ramp(t,.8,1.5)*(1-ramp(t,T(3)-.1,T(3)+.5));
+    const del=ramp(t,T(2)+.1,T(2)+.5);
+    setO($('vn'),vn*v3,0,(1-ramp(t,.8,1.5))*20);
+    bars.forEach((b,i)=>{const h=8+Math.abs(Math.sin(i*.8+ (del<.5?t*9:0)))*30*(1-0.8*del);b.style.height=h+'px';b.style.background=del>.5?'#55555f':'var(--sky)';});
+    $('vnp').style.background=del>.5?'#55555f':'var(--sky)';
+    $('vnl').innerHTML=del>.5?'<span style="color:var(--red);font-weight:600">Message deleted</span>':'Unknown number · voice note';
+    // stats
+    const o1=ramp(t,T(4)+.2,T(4)+.9)*(1-ramp(t,T(6)-.2,T(6)+.4));
+    setO($('st1'),o1*v3,0,(1-ramp(t,T(4)+.2,T(4)+.9))*20);
+    $('n1').textContent=Math.round(26585*ramp(t,T(4)+.2,T(4)+2.6)).toLocaleString('en-US');
+    const o2=ramp(t,T(5)+.2,T(5)+.9)*(1-ramp(t,T(6)-.2,T(6)+.4));
+    setO($('st2'),o2*v3,0,(1-ramp(t,T(5)+.2,T(5)+.9))*20);
+    // chips
+    const cs=$('chips').children;[['scattered'],['disposable'],['loose files']].forEach((k,i)=>{const a=tf(6,k[0]);const p=ramp(t,a,a+.5);setO(cs[i],p*v3,(1-p)*30,0);});
+    // incident label
+    const lo=ramp(t,T(4)+1,T(4)+1.6)*(1-ramp(t,T(7)-.6,T(7)));
+    const lb=$('lab');lb.style.left=(L.lab.x-110)+'px';lb.style.top=(L.lab.y-14)+'px';setO(lb,lo*v3*(L.lab.vis?1:0));
+    $('lab').style.transform='none';
+    setO($('rt'),ramp(t,T(3),T(3)+.6)*v3);
+    setO($('evi'),ramp(t,T(5)+.8,T(5)+1.5)*(1-ramp(t,T(7)-.5,T(7)-.1))*v3,0,(1-ramp(t,T(5)+.8,T(5)+1.5))*18);
+  } else {['vn','st1','st2','lab','rt','evi'].forEach(i=>$(i).style.opacity=0);const cs=$('chips').children;for(const c of cs)c.style.opacity=0;}
+  // ---- P3
+  setScene($('s3'),T(7)+.15,E(9)+.2);
+  rise($('nas'),t,T(7)+.4,.8);rise($('nasl'),t,T(7)+.8);
+  const s3t=$('s3t');
+  phones.forEach((p,i)=>rise($('ph'+i),t,T(8)+i*.35,.6,0));
+  const fs=E(9)-T(8);
+  for(let k=0;k<9;k++){const el=$('fl'+k);const ph=k%3;const base=T(8)+.4+ (k%3)*.45; const cyc=(t-base-Math.floor(k/3)*1.3)/2.6;
+    if(t<T(8)+.4||t>E(9)-.3||cyc<0){el.style.opacity=0;continue;}
+    const f=cyc-Math.floor(cyc);const e=sm(f);const sx=190,sy=phones[ph][1];const ex=495,ey=360;
+    const x=sx+(ex-sx)*e,y=sy+(ey-sy)*e;el.style.left=x+'px';el.style.top=(y-12)+'px';el.textContent=fk[(k+Math.floor(cyc))%3];el.style.color=fcol[(k+Math.floor(cyc))%3];
+    el.style.opacity=Math.sin(Math.PI*f)*1.2;el.style.transform='none';}
+  setO($('arr'),ramp(t,T(9),T(9)+.5));
+  [0,1].forEach(i=>rise($('dc'+i),t,T(9)+.4+i*.5,.6,0));
+  // ---- P4
+  setScene($('s4'),T(10),E(16)+.2);
+  [T(11),T(12),T(13),T(14),T(15)].forEach((a,i)=>rise($('ag'+i),t,a-.05,.5,26));
+  const bo=ramp(t,T(16)-.1,T(16)+.7);setO($('bnd'),bo);setO($('bndl'),bo);
+  const chatO=ramp(t,T(12)-.1,T(12)+.4)*(1-ramp(t,T(16)+.3,T(16)+.9));setO($('chat'),chatO);
+  [T(12)+.1,T(13)-.2,T(14)].forEach((a,i)=>rise($('bu'+i),t,a,.5,12));
+  const ocO=1-ramp(t,T(16)-.1,T(16)+.4);setO($('ocr'),ramp(t,T(12)+.4,T(12)+.9)*ocO);
+  [T(12)+.7,T(12)+1.2,T(13)+.2,T(14)+.6].forEach((a,i)=>{const p=ramp(t,a,a+.4);$('oc'+i).style.opacity=p;});
+  HS.forEach((h,i)=>rise($('h'+i),t,T(16)+.5+i*.5,.5,14));$('hs').style.opacity=1;
+  // ---- P5
+  setScene($('s5'),T(17),E(17)+.2);
+  const kb=clamp((t-T(17))/(E(17)-T(17)));$('i5').style.transform=`scale(${1+.07*kb})`;
+  [['timeline'],['escalation level'],['cupos paid'],['full evidence']].forEach((k,i)=>{const a=tf(17,k[0]);const p=ramp(t,a,a+.5);setO($('r5'+i),p,(1-p)*24,0);});
+  // ---- P6
+  setScene($('s6'),T(18),E(21)+.2);
+  const kb6=clamp((t-T(18))/(E(21)-T(18)));$('i6').style.transform=`scale(${1.0+.06*kb6})`;
+  rise($('r6a'),t,T(18)+.3,.6,0);
+  const a19=tf(19,'chatbots'),b19=tf(19,'police portals'),a20=T(20),a21=T(21);
+  [[a19,'r6b'],[b19,'r6c'],[a20,'r6d'],[a21,'r6e']].forEach(([a,id])=>{const p=ramp(t,a,a+.5);setO($(id),p,(1-p)*24,0);});
+  // ---- P7
+  setScene($('s7'),T(22),E(25)+.2);
+  [tf(23,'It never'),tf(23,'never contacts'),tf(23,'never advises'),tf(23,'and never files')].forEach((a,i)=>{const p=ramp(t,a,a+.5);setO($('nv'+i),p,(1-p)*-30,0);});
+  rise($('fact'),t,T(24),.6,16);rise($('judg'),t,T(25),.6,12);
+  // ---- P8
+  setScene($('s8'),T(26),DUR+9,false);
+  const fin=ramp(t,T(29)-.1,T(29)+.6);
+  setO($('s8a'),1-fin*.92);setO($('end'),fin,0,(1-fin)*14);
+  [tf(26,'private local'),tf(26,'permissions'),tf(26,'local AI'),tf(26,'no cloud')].forEach((a,i)=>rise($('pl'+i),t,a,.5,22));
+  rise($('val'),t,T(27)+.1,.5,16);rise($('hon'),t,T(28)+.1,.5,16);
+  // ---- subtitles
+  let c=cues.findIndex(q=>t>=q.t0-.05&&t<q.t1+.05);const sb=$('sub');
+  if(c>=0){sb.firstChild.textContent=cues[c].text;sb.style.opacity=1;}else sb.style.opacity=0;
+  if(t>=T(29)+.9&&t<E(29)+3){} 
+};
+document.body.dataset.ready='1';
+</script></body></html>
