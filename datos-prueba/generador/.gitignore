@@ -1,0 +1,6 @@
+voices/
+fonts/
+whisper-models/
+commons/
+__pycache__/
+*.wav
