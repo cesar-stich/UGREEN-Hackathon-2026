@@ -1,10 +1,12 @@
-"""Synthetic WhatsApp-style voice note builder (prototype).
+"""Synthetic voice notes and phone recorder memos (v2).
 
-Piper TTS (local, open voices) -> pitch/tempo per character -> street/room noise
-generated with numpy -> phone-like EQ -> Ogg Opus 16 kHz mono (WhatsApp PTT style).
+Piper TTS (local, open es_MX voices) -> per-segment pitch/tempo (rubberband) ->
+optional "far" talker -> ambience generated with numpy -> phone-like processing ->
+  * "opus": Ogg Opus 16 kHz mono (WhatsApp voice note style, PTT-*.opus)
+  * "m4a":  AAC 48 kHz mono with creation_time metadata (phone voice recorder style)
 All content is synthetic test data.
 """
-import json, os, subprocess, sys, tempfile, wave
+import os, subprocess, tempfile, wave
 import numpy as np
 from piper import PiperVoice, SynthesisConfig
 
@@ -30,9 +32,7 @@ def tts(name, text, length_scale=1.0, noise_scale=0.667, noise_w=0.8):
         p = f.name
     with wave.open(p, "wb") as w:
         v.synthesize_wav(text, w, syn_config=cfg)
-    with wave.open(p) as w:
-        sr = w.getframerate()
-        x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
+    x, sr = read_wav(p)
     os.unlink(p)
     return x, sr
 
@@ -56,7 +56,6 @@ def read_wav(path):
 
 
 def shaped_noise(n, rng, slope=0.0, lo=None, hi=None):
-    """Noise with spectrum ~ 1/f^(slope/2) in amplitude, optional band limits."""
     X = np.fft.rfft(rng.standard_normal(n))
     f = np.fft.rfftfreq(n, 1 / SR)
     f[0] = f[1]
@@ -92,12 +91,20 @@ def motorbike(n, rng, at_s, dur=3.5, level=0.35):
     i0 = int(at_s * SR); m = min(int(dur * SR), n - i0)
     if m <= 0: return y
     t = np.arange(m) / SR
-    f0 = rng.uniform(55, 75) * (1 + 0.25 * t / dur)  # revving
+    f0 = rng.uniform(55, 75) * (1 + 0.25 * t / dur)
     ph = 2 * np.pi * np.cumsum(f0) / SR
     saw = sum(np.sin(k * ph) / k for k in range(1, 18))
     sh = np.exp(-0.5 * ((t - dur / 2) / (dur / 4)) ** 2)
     y[i0:i0 + m] = saw * sh * level
     return y
+
+
+def siren(n, rng, level=0.2):
+    t = np.arange(n) / SR
+    f = 750 + 280 * np.sin(2 * np.pi * 0.35 * t + rng.uniform(0, 6))
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    far = env_bumps(n, rng, 1, max(1.0, n / SR / 2), 0.8) / 1.8
+    return np.sin(ph) * level * far
 
 
 def ambience(kind, n, rng):
@@ -120,9 +127,23 @@ def ambience(kind, n, rng):
         hum = 0.05 * np.sin(2 * np.pi * 60 * t) + 0.02 * np.sin(2 * np.pi * 120 * t)
         tv = 0.12 * shaped_noise(n, rng, 0.5, 300, 3000) * env_bumps(n, rng, n // SR + 1, 0.3, 2.0)
         return 0.35 * shaped_noise(n, rng, 1.0, 50, 7000) + hum + tv
+    if kind == "noche":
+        dogs = np.zeros(n)
+        for _ in range(rng.integers(1, 3)):
+            at = int(rng.uniform(0, max(1, n - SR)))
+            for b in range(int(rng.integers(2, 4))):
+                i0 = at + int(b * 0.35 * SR); m = min(int(0.12 * SR), n - i0)
+                if m > 0:
+                    tt = np.arange(m) / SR
+                    dogs[i0:i0 + m] += np.sin(2 * np.pi * 520 * tt) * np.exp(-tt / 0.05) * 0.25
+        return 0.3 * shaped_noise(n, rng, 1.5, 40, 5000) + dogs + 0.3 * shaped_noise(n, rng, 2.0, 20, 300)
     if kind == "viento":
         gust = env_bumps(n, rng, n // SR + 2, 0.5, 4.0)
         return (1.2 * shaped_noise(n, rng, 2.5, 10, 900) + 0.5 * shaped_noise(n, rng, 1.0, 300, 7000)) * gust
+    if kind == "fuego":
+        crackle = (rng.random(n) < 0.004) * rng.standard_normal(n) * 4
+        roar = shaped_noise(n, rng, 1.8, 30, 2500) * env_bumps(n, rng, n // SR + 1, 0.6, 1.0)
+        return 0.7 * roar + 0.5 * crackle + siren(n, rng, 0.25)
     raise ValueError(kind)
 
 
@@ -134,54 +155,55 @@ def thump(n, rng, at, level=0.6):
     return y
 
 
-def build(out_path, segments, ambience_kind="calle", snr_db=12.0, seed=1,
-          pitch=1.0, tempo=1.0, lead=0.5, tail=0.6, clip_gain=1.0, far=False, bitrate="24k"):
-    """segments: list of dicts {v: voice, t: text, ls: length_scale, p: pause_after_s}"""
+def _segment(td, k, s, pitch, tempo):
+    x, sr0 = tts(s.get("v", "ald"), s["t"], s.get("ls", 1.0), s.get("ns", 0.667), s.get("nw", 0.8))
+    nz = np.nonzero(np.abs(x) > 0.01)[0]
+    if len(nz): x = x[max(0, nz[0] - 400): nz[-1] + 800]
+    raw = os.path.join(td, f"seg{k}.wav"); out = os.path.join(td, f"seg{k}_16.wav")
+    write_wav(raw, x, sr0)
+    p = s.get("pitch", pitch); tp = s.get("tempo", tempo)
+    chain = f"rubberband=pitch={p}:tempo={tp}:formant=preserved,aresample={SR}"
+    if s.get("far"):
+        chain += ",lowpass=f=1900,aecho=0.8:0.6:45|80:0.35|0.25"
+    ff(["-i", raw, "-af", chain, "-ac", "1", out])
+    y, _ = read_wav(out)
+    return y * s.get("g", 0.32 if s.get("far") else 1.0)
+
+
+def build(out_path, segments, ambience_kind="calle", snr_db=12.0, seed=1, pitch=1.0, tempo=1.0,
+          lead=0.5, tail=0.6, fmt="opus", creation_time=None, title=None, bitrate=None):
+    """segments: [{v, t, ls, p(pause after), pitch, tempo, far, g}]"""
     rng = np.random.default_rng(seed)
-    parts = []; sr0 = None
-    for s in segments:
-        x, sr0 = tts(s.get("v", "ald"), s["t"], s.get("ls", 1.0), s.get("ns", 0.667), s.get("nw", 0.8))
-        # trim piper's own leading/trailing silence a bit
-        nz = np.nonzero(np.abs(x) > 0.01)[0]
-        if len(nz): x = x[max(0, nz[0] - 400): nz[-1] + 800]
-        parts.append(x * s.get("g", 1.0))
-        parts.append(np.zeros(int(sr0 * s.get("p", 0.35)), dtype=np.float32))
-    speech = np.concatenate(parts)
     with tempfile.TemporaryDirectory() as td:
-        raw = os.path.join(td, "raw.wav"); s16 = os.path.join(td, "s16.wav")
-        write_wav(raw, speech, sr0)
-        filt = f"rubberband=pitch={pitch}:tempo={tempo}:formant=preserved,aresample={SR}"
-        ff(["-i", raw, "-af", filt, "-ac", "1", s16])
-        sp, _ = read_wav(s16)
-        if far:  # distant talker: darker and roomier
-            far_wav = os.path.join(td, "far.wav")
-            write_wav(far_wav, sp, SR)
-            ff(["-i", far_wav, "-af", "lowpass=f=1800,aecho=0.8:0.6:40|70:0.35|0.25", "-ac", "1", s16])
-            sp, _ = read_wav(s16)
-        # slow hand movement: gain wobble +-2 dB
+        parts = []
+        for k, s in enumerate(segments):
+            parts.append(_segment(td, k, s, pitch, tempo))
+            parts.append(np.zeros(int(SR * s.get("p", 0.35)), dtype=np.float32))
+        sp = np.concatenate(parts)
         n_sp = len(sp)
         wob = 10 ** ((2 * np.sin(2 * np.pi * rng.uniform(0.1, 0.3) * np.arange(n_sp) / SR + rng.uniform(0, 6))) / 20)
         sp = sp * wob
         L = int(lead * SR); T = int(tail * SR); n = L + n_sp + T
-        voice_track = np.zeros(n); voice_track[L:L + n_sp] = sp
+        track = np.zeros(n); track[L:L + n_sp] = sp
         amb = ambience(ambience_kind, n, rng)
-        p_s = np.mean(sp ** 2) + 1e-12; p_n = np.mean(amb ** 2) + 1e-12
+        p_s = np.mean(sp[np.abs(sp) > 0.01] ** 2) + 1e-12; p_n = np.mean(amb ** 2) + 1e-12
         amb *= np.sqrt(p_s / (p_n * 10 ** (snr_db / 10)))
-        mix = voice_track + amb + thump(n, rng, 0.05 * SR) + thump(n, rng, n - 0.15 * SR, 0.4)
-        mix = mix / (np.max(np.abs(mix)) + 1e-9) * 0.9 * clip_gain
-        mix = np.tanh(mix * 1.2) / np.tanh(1.2)  # soft clip like a phone AGC
+        mix = track + amb
+        if fmt == "opus":
+            mix = mix + thump(n, rng, 0.05 * SR) + thump(n, rng, n - 0.15 * SR, 0.4)
+        mix = mix / (np.max(np.abs(mix)) + 1e-9) * 0.9
+        mix = np.tanh(mix * 1.2) / np.tanh(1.2)
         mixwav = os.path.join(td, "mix.wav")
         write_wav(mixwav, mix, SR)
-        chain = "highpass=f=150,lowpass=f=7000,acompressor=threshold=-20dB:ratio=3:attack=5:release=120,alimiter=limit=0.97"
-        ff(["-i", mixwav, "-af", chain, "-ac", "1", "-ar", str(SR), "-c:a", "libopus", "-b:a", bitrate,
-            "-application", "voip", "-f", "ogg", out_path])
+        meta = []
+        if creation_time: meta += ["-metadata", f"creation_time={creation_time}"]
+        if title: meta += ["-metadata", f"title={title}"]
+        if fmt == "opus":
+            chain = "highpass=f=150,lowpass=f=7000,acompressor=threshold=-20dB:ratio=3:attack=5:release=120,alimiter=limit=0.97"
+            ff(["-i", mixwav, "-af", chain, "-ac", "1", "-ar", str(SR), "-c:a", "libopus", "-b:a", bitrate or "24k",
+                "-application", "voip", "-map_metadata", "-1", "-f", "ogg", out_path])
+        else:
+            chain = "highpass=f=80,acompressor=threshold=-22dB:ratio=2.5:attack=8:release=150,alimiter=limit=0.97,aresample=48000"
+            ff(["-i", mixwav, "-af", chain, "-ac", "1", "-c:a", "aac", "-b:a", bitrate or "96k", "-map_metadata", "-1"] + meta +
+               ["-movflags", "+faststart", "-f", "mp4", out_path])
     return out_path
-
-
-if __name__ == "__main__":
-    spec = json.load(open(sys.argv[1]))
-    for item in spec:
-        out = item.pop("out")
-        segs = item.pop("segments")
-        build(out, segs, **item)
-        print("built", out)

@@ -1,0 +1,28 @@
+EMPRESA DE TRANSPORTES LÍNEA 47 S.A.C. (empresa ficticia, SYNTHETIC TEST)
+Ruta: Terminal Collique (Comas) - Paradero Final (Cercado de Lima)
+Frecuencia: cada 6 minutos, de 4:50 a. m. a 11:30 p. m.
+
+Paraderos en orden (ida):
+01 Terminal (cochera)
+02 Mercadillo
+03 Posta
+04 Iglesia
+05 Colegio
+06 Grifo
+07 Estadio
+08 Óvalo
+09 Hospital
+10 Fábrica
+11 Parque
+12 Mercado
+13 Puente
+14 Universidad
+15 Centro Comercial
+16 Avenida
+17 Ferretería
+18 Cementerio
+19 Plaza
+20 Paradero Final
+
+Vuelta: mismos paraderos en orden inverso.
+Actualizado por la gerencia el 2 de noviembre de 2026.

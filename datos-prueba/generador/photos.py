@@ -288,3 +288,196 @@ def note_photo(lines, font_path, seed=3, W=3000, H=4000):
     img = motion_blur(img, 5, rng.uniform(0, 180))       # hand shake
     img = sensor_noise(img, 6.0, 4.0, seed)              # night ISO noise
     return img
+
+
+# ---------------- v3 additions: own-photo upscale, gunshot damage, tape, printed letter ----------------
+
+def upscale(im, factor=2.0, sharpen=True):
+    w, h = im.size
+    im = im.resize((int(w * factor), int(h * factor)), Image.LANCZOS)
+    if sharpen:
+        im = im.filter(ImageFilter.UnsharpMask(radius=2.2, percent=70, threshold=2))
+    return im
+
+
+def _crack_polyline(cx, cy, ang, length, rng, step=6.0):
+    pts = [(cx, cy)]
+    x, y, a = cx, cy, ang
+    d = 0.0
+    while d < length:
+        a += rng.normal(0, 0.12)
+        s = step * rng.uniform(0.6, 1.4)
+        x += math.cos(a) * s; y += math.sin(a) * s; d += s
+        pts.append((x, y))
+    return pts
+
+
+def windshield_impacts(im, centers, radius, seed=0):
+    """Bullet impacts on laminated glass: hole, crushed ring, radial and concentric cracks."""
+    rng = np.random.default_rng(seed)
+    base = im.convert("RGB")
+    layer = Image.new("RGBA", base.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    for (cx, cy) in centers:
+        r = radius * rng.uniform(0.8, 1.25)
+        n = int(rng.integers(18, 28))
+        for k in range(n):
+            ang = 2 * math.pi * k / n + rng.normal(0, 0.15)
+            pts = _crack_polyline(cx, cy, ang, r * rng.uniform(0.55, 1.7), rng, step=max(3, r / 14))
+            w = max(1, int(r / 52))
+            d.line(pts, fill=(235, 240, 245, int(rng.uniform(150, 215))), width=w)
+            if rng.random() < 0.45 and len(pts) > 6:  # branch
+                j = int(rng.integers(3, len(pts) - 2))
+                bx, by = pts[j]
+                br = _crack_polyline(bx, by, ang + rng.choice([-1, 1]) * rng.uniform(0.4, 0.9), r * rng.uniform(0.2, 0.5), rng, step=max(3, r / 16))
+                d.line(br, fill=(235, 240, 245, 150), width=max(1, w - 1))
+        for ring in (0.35, 0.62, 0.95):
+            rr = r * ring * rng.uniform(0.9, 1.1)
+            a0 = rng.uniform(0, 360)
+            for seg in range(int(rng.integers(3, 7))):
+                s0 = a0 + seg * rng.uniform(40, 80)
+                d.arc([cx - rr, cy - rr, cx + rr, cy + rr], s0, s0 + rng.uniform(15, 45), fill=(230, 236, 240, 150), width=max(1, int(r / 55)))
+        cr = r * 0.22
+        d.ellipse([cx - cr, cy - cr, cx + cr, cy + cr], fill=(225, 230, 232, 200))
+        hr = r * 0.07
+        d.ellipse([cx - hr, cy - hr * 0.9, cx + hr, cy + hr * 0.9], fill=(20, 20, 22, 255))
+    layer = layer.filter(ImageFilter.GaussianBlur(0.6))
+    out = Image.alpha_composite(base.convert("RGBA"), layer).convert("RGB")
+    return out
+
+
+def body_holes(im, centers, size, seed=0):
+    """Bullet holes in painted sheet metal: dark hole, bare-metal ring, chipped paint."""
+    rng = np.random.default_rng(seed)
+    base = im.convert("RGBA")
+    layer = Image.new("RGBA", base.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    for (cx, cy) in centers:
+        s = size * rng.uniform(0.8, 1.3)
+        pts = []
+        for k in range(14):
+            a = 2 * math.pi * k / 14
+            rr = s * rng.uniform(1.4, 2.3)
+            pts.append((cx + math.cos(a) * rr, cy + math.sin(a) * rr * 0.9))
+        d.polygon(pts, fill=(196, 198, 196, 235))                       # chipped paint, primer
+        d.ellipse([cx - s * 1.15, cy - s, cx + s * 1.15, cy + s], fill=(150, 152, 155, 255))  # bare metal lip
+        d.ellipse([cx - s * 0.7, cy - s * 0.62, cx + s * 0.7, cy + s * 0.62], fill=(12, 12, 14, 255))
+        d.arc([cx - s * 1.2, cy - s * 1.05, cx + s * 1.2, cy + s * 1.05], 200, 340, fill=(235, 235, 235, 200), width=max(1, int(s / 4)))
+    layer = layer.filter(ImageFilter.GaussianBlur(0.7))
+    return Image.alpha_composite(base, layer).convert("RGB")
+
+
+def tape_strip(length, height=56, text="PELIGRO"):
+    t = Image.new("RGBA", (length, height), (245, 205, 30, 255))
+    d = ImageDraw.Draw(t)
+    f = _font(DEJAVU_B, int(height * 0.58))
+    x = 10
+    while x < length:
+        d.text((x, height // 2), text, font=f, fill=(20, 20, 20, 255), anchor="lm")
+        x += int(d.textlength(text, font=f)) + 34
+    for yy in (3, height - 5):
+        d.line([(0, yy), (length, yy)], fill=(20, 20, 20, 255), width=2)
+    return t
+
+
+def add_tape(im, p0, p1, height=56, sag=18, seed=0):
+    """Draw a slightly sagging warning tape from p0 to p1 (two straight halves)."""
+    rng = np.random.default_rng(seed)
+    out = im.convert("RGBA")
+    mid = ((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2 + sag)
+    for a, b in ((p0, mid), (mid, p1)):
+        L = int(math.hypot(b[0] - a[0], b[1] - a[1])) + 6
+        strip = tape_strip(L, height)
+        ang = -math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
+        rot = strip.rotate(ang, expand=True, resample=Image.BICUBIC)
+        shade = ImageEnhance.Brightness(rot).enhance(rng.uniform(0.85, 1.0))
+        cx, cy = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
+        out.alpha_composite(shade, (int(cx - rot.size[0] / 2), int(cy - rot.size[1] / 2)))
+    return out.convert("RGB")
+
+
+def printed_letter(lines, size=(1654, 2339), seed=0, font_size=40, bold_lines=()):
+    """A4 page (~200 dpi) printed with a cheap inkjet: slight misalignment, folds."""
+    rng = np.random.default_rng(seed)
+    w, h = size
+    shade = fractal_noise(h, w, rng, octaves=5, base=3)
+    base = np.stack([np.full((h, w), 246.0), np.full((h, w), 246.0), np.full((h, w), 242.0)], -1) * (1 + 0.025 * shade)[..., None]
+    page = Image.fromarray(np.clip(base, 0, 255).astype(np.uint8))
+    d = ImageDraw.Draw(page)
+    y = 190
+    for i, line in enumerate(lines):
+        f = _font(DEJAVU_B if i in bold_lines else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", font_size)
+        x = 150 + rng.normal(0, 1.2)
+        d.text((x, y), line, font=f, fill=(28, 28, 32))
+        y += int(font_size * (1.55 if line else 0.9))
+    a = np.asarray(page).astype(np.float32)
+    for fy in (h // 3, 2 * h // 3):           # folded in three
+        a[fy - 3:fy + 3] *= 0.88
+        a[fy + 3:fy + 30] *= np.linspace(0.95, 1.0, 27)[:, None, None]
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.5))
+
+
+def wood_desk(W, H, rng):
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    n = fractal_noise(H, W, rng, octaves=5, base=2)
+    grain = np.sin((xx * 0.012 + n * 6.0) * 2 * math.pi) * 0.5 + 0.5
+    r = 120 + 40 * grain + 12 * n; g = 78 + 26 * grain + 8 * n; b = 48 + 14 * grain + 5 * n
+    return Image.fromarray(np.clip(np.stack([r, g, b], -1), 0, 255).astype(np.uint8))
+
+
+def letter_photo(page, seed=5, W=3000, H=4000):
+    rng = np.random.default_rng(seed)
+    desk = office_desk(W, H, rng)
+    pw, ph = page.size
+    ox, oy = int(W * 0.08), int(H * 0.1)
+    sx, sy = int(W * 0.84), int(H * 0.82)
+    quad = [(ox + 140, oy + 30), (ox + sx - 60, oy + 110), (ox + sx + 40, oy + sy - 10), (ox - 50, oy + sy + 30)]
+    coeffs = perspective_coeffs([(0, 0), (pw, 0), (pw, ph), (0, ph)], quad)
+    warped = page.transform((W, H), Image.PERSPECTIVE, coeffs, Image.BICUBIC)
+    mask = Image.new("L", (pw, ph), 255).transform((W, H), Image.PERSPECTIVE, coeffs, Image.BICUBIC)
+    desk.paste((20, 14, 10), (18, 26), mask.filter(ImageFilter.GaussianBlur(22)).point(lambda v: int(v * 0.5)))
+    desk.paste(warped, (0, 0), mask)
+    a = np.asarray(desk).astype(np.float32)
+    yy, xx = np.mgrid[0:H, 0:W]
+    light = np.clip(1.12 - 0.35 * (xx / W) - 0.15 * (yy / H), 0.6, 1.1)   # window light from the left
+    a *= light[..., None]
+    img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+    img = motion_blur(img, 3, rng.uniform(0, 180))
+    return sensor_noise(img, 3.5, 2.0, seed)
+
+
+def paint_sign(im, box, text, bg, fg=(25, 25, 30), font_path=DEJAVU_B, behind_glass=0.0, seed=0, pad=0.12):
+    """Repaint a sign/plate area with fictional text (keeps the scene coherent with the scenario)."""
+    rng = np.random.default_rng(seed)
+    x0, y0, x1, y1 = box
+    w, h = x1 - x0, y1 - y0
+    S = 4
+    sign = Image.new("RGB", (w * S, h * S), bg)
+    d = ImageDraw.Draw(sign)
+    size = int(h * S * 0.7)
+    while size > 8:
+        f = _font(font_path, size)
+        if d.textlength(text, font=f) <= w * S * (1 - 2 * pad): break
+        size -= 2
+    d.text((w * S // 2, h * S // 2), text, font=f, fill=fg, anchor="mm")
+    a = np.asarray(sign).astype(np.float32)
+    a *= (1 + 0.06 * fractal_noise(h * S, w * S, rng, 4, 2))[..., None]      # dirt
+    sign = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).resize((w, h), Image.LANCZOS).filter(ImageFilter.GaussianBlur(0.6))
+    if behind_glass > 0:
+        orig = im.crop(box)
+        sign = Image.blend(sign, orig.filter(ImageFilter.GaussianBlur(3)), behind_glass)
+    mask = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([1, 1, w - 2, h - 2], radius=max(1, h // 6), fill=255)
+    out = im.copy()
+    out.paste(sign, (x0, y0), mask.filter(ImageFilter.GaussianBlur(0.8)))
+    return out
+
+
+def office_desk(W, H, rng):
+    n = fractal_noise(H, W, rng, octaves=6, base=3)
+    base = np.stack([np.full((H, W), 196.0), np.full((H, W), 186.0), np.full((H, W), 168.0)], -1)
+    base *= (1 + 0.04 * n)[..., None]
+    base += rng.normal(0, 2.5, (H, W, 1))
+    edge = int(H * 0.93)
+    base[edge:] *= 0.55                                   # desk edge / floor below
+    return Image.fromarray(np.clip(base, 0, 255).astype(np.uint8))
