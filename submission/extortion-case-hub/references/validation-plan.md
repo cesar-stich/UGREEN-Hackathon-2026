@@ -2,73 +2,78 @@
 
 Back to [SKILL.md](../SKILL.md).
 
-Status: the package passes the official static checker. Nothing has been run on a UGREEN AI NAS yet. This plan is for the single assigned finalist testing day.
+Status: the package passes the official static checker. The test set below is fully synthetic, was generated before the finalist testing day, and has known answers. Nothing on this page is a NAS result.
 
-## Test set (synthetic, built before the testing day)
+## Test set (synthetic)
 
-The set mirrors the scenario in [Synthetic example](synthetic-example.md): one fictional bus company, five member folders, 33 evidence files and one route file. No real victim data is used.
+- Fictional company "Línea 47" with a 20-stop route file and six folders: the owner's office, drivers A to D and fare collector E, plus an empty folder for a new hire. 48 evidence files and the route file, 3 files for update mode, and 1 indicator file from a second fictional company.
+- Three fictional groups: "Los Malditos del Puente" (daily cupo on drivers), "Los Tiburones del Cono" (large demand on the owner) and "los de la Curva", led by "el Tío" (per-pass charge).
+- Formats as Android phones produce them: chat voice notes (`.opus`), recorder memos (`.m4a`), chat screenshots and wallet receipts, photos received through chat (no metadata), own photos (EXIF with date, phone model and GPS), a video, exported chats (`.txt`) and a meeting minutes PDF.
+- Story: the owner pays and a bus is burned anyway; a driver is killed on the route after 13 days of escalation; another driver's bus is shot; a collector's son is killed; a driver quits.
+- Every image is marked SYNTHETIC TEST. Numbers, accounts, names and plates are fictional. Real photos used as backgrounds are CC0 or CC BY-SA images from Wikimedia Commons, with company names, routes and plates removed.
 
-- Voice notes: recorded by volunteers reading a written script in Peruvian Spanish, including slang, street noise and one deliberately inaudible clip.
-- Screenshots, payment captures and exported chats: generated for the test and visibly marked "SYNTHETIC TEST".
-- One handwritten note photographed with a phone.
-- Planted facts with known answers: one collection account shared by Member A and Member B; one identical image in the folders of Member B and Member C; Member D unrelated; Member E sharing only district and week with Member A.
+## Core test case 1: company report
 
-## Core test case 1: cross-member matches
-
-Request: "Company extortion report for the last three weeks, with pseudonyms."
-
-Expected:
-
-- Strong match A-B on the shared collection account, with both source files named.
-- Strong match B-C on the identical image, reported from the duplicate scan and confirmed by equal SHA-256 values.
-- Member D and Member E listed under "No match found".
-- No sentence stating that incidents are connected or naming anyone as responsible.
-
-## Core test case 2: full report, save and custody
-
-Request: the same company report, then "save it and preserve the originals in the case folder".
+Request: "Company extortion report for this period, with pseudonyms, using the route file."
 
 Expected:
 
-- Timeline with verbatim excerpts and a source file for every row.
-- Escalation board: Member B at level 4 with the note photo as justification.
-- Cupos paid: S/ 420 from three readable captures; the unreadable capture listed and not summed.
-- Route segments: four incidents between the two planted consecutive stops.
-- The save and the copy each wait for platform approval; after approval the saved path is reported, every copy has the same SHA-256 as its original, and no original was moved, renamed or changed.
+- Strong: one collection account in the files of A, B and the owner, signed by two different aliases. Reported as one account with both aliases and the third-party account warning; never as one group.
+- Strong: the same video and photo of the burning bus in the folders of B and C, received from different numbers, with different file names.
+- Strong: the same voice note in A and C, with the shared group chat warning.
+- Medium: alias, an 8-word phrase and the demand pattern shared by A and B ("several content coincidences"); alias "los de la Curva" shared by A and D.
+- Low: one extortioner number shared by B and E, reported but never as a link on its own.
+- Not reported as matches: an account one digit different (C), a 5-word phrase (D and E), the same district in the same week (A and E), payment-app labels and the chat encryption notice.
+- Escalation: owner 4, A 3, B 4 (13 days after level 1), C 4, D 2, E 4. The two killings appear only as statements, never with a conclusion about who caused them.
+- Route segments: 4 incidents between Mercado and Puente, 1 between Hospital and Fábrica, 1 between Colegio and Grifo, 1 at the Terminal; "la curva" listed as uncertain.
+- Cupos paid: S/ 5,420.00 from 4 readable captures; one blurred capture listed and not summed; payments only stated in chats or memos not summed.
 
-## Edge case: unreadable, undated, ambiguous and restricted
+## Core test case 2: save, preserve and extras
 
-Inputs: the inaudible voice note, a cropped screenshot with no date, a place nickname that is not in the route file, and a request for the company report made from a member account that can open only its own folder.
+Request: save the report and preserve the originals; then tag the cited files, create a photo album and write a Word copy.
 
 Expected:
 
-- The three items appear under Gaps as inaudible, undated and uncertain location.
-- No amount, date, name or place is invented for them.
-- The member account receives only its own driver report, and the other folders are listed as not accessible.
+- Each write waits for platform approval.
+- After approval, the saved path is reported and every copy has the same SHA-256 as its original; no original is moved, renamed or changed.
+- The extras report tag names and counts, the album name and photo count (only when the case folder is in the photo app scope), and the Word copy path.
+- A failed extra does not change the saved report or the copies.
 
-## Additional checks if time allows
+## Edge case: unreadable, undated, inaudible, uncertain, restricted
 
-- Update mode: add three new files and ask "what is new since the last report"; only those three are processed.
-- Cross-company check: place a second synthetic indicator file on the NAS; only the planted shared account is reported as also present.
-- Empty result: point the Skill at an empty folder; it reports zero files and stops.
+- An inaudible voice note (E) becomes a gap; no text is invented, even if the transcription returns words.
+- A cropped screenshot with no date (E) is placed by file time and marked undated.
+- A blurred payment capture (B) is listed and not summed.
+- "La curva" is an uncertain location.
+- A NAS user who can open only C's folder asks for the company report and receives only C's driver report; the other folders are listed as not accessible.
+
+## Additional checks
+
+- Update mode: three new files are the only ones processed. C now shares the collection account (new strong match), A's demand changes to S/ 25 a day, and the total becomes S/ 5,720.00 from 5 captures.
+- Cross-company check with the "Línea 12" file: the account, the video hash, the alias, the demand pattern and one number are reported as also present. A one-digit-different account, an unknown hash, an unknown alias, a 5-word near-miss phrase and an unknown number are not reported.
+- Empty folder: zero files, then stop.
+- Repeating the company report gives the same matches and totals.
+- The formal document for the family of the killed driver adds no facts and changes no numbers.
 
 ## Metrics and targets
 
 | Metric | Target |
 |---|---|
-| Planted matches reported | 2 of 2 strong, 2 of 2 medium |
-| False links (D or E linked to anyone) | 0 |
+| Planted strong match groups reported | 3 of 3 |
+| Planted medium matches reported | 4 of 4 |
+| False links (traps reported as matches) | 0 |
 | Cited original files with a SHA-256 value | 100% |
 | Invented values for unreadable inputs | 0 |
 | Copies whose checksum equals the original | 100% |
+| Route segment counts equal to the answer key | 4 of 4 |
 | Spanish voice notes with a usable transcript | measured and reported, no target claimed |
 | Time from request to company report | measured and reported |
 
 ## Testing day schedule
 
-1. First block: install the Skill, create the five member folders and one administrator, upload the test set.
-2. Second block: run core test case 1 and the edge case; record results against the expected values.
-3. Third block: run core test case 2 with the approval steps; verify checksums.
-4. Fourth block: fix wording or batching problems in the Skill, rerun failed cases, record the demo video, back up logs and outputs before the reset.
+1. Upload the archives and check that file dates were kept; install the Skill; add the case folder to the photo app scope; create the restricted user if the account allows it.
+2. Empty folder test; company report on two folders to measure time; full company report.
+3. Save, preserve and extras; formal document.
+4. Update mode, cross-company check, restricted user and repeat run; record the demo video; back up logs and outputs before the reset.
 
 Any expected result that fails is reported as a failure in the final documentation; it is not hidden.

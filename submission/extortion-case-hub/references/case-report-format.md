@@ -12,7 +12,11 @@ Normalize only for comparison; always show the value exactly as it appeared in t
 - Amounts: number plus currency as printed (S/, soles, USD). Never add different currencies.
 - Places: stop and street names as written; map to the route file only with the rules in [Cross-case rules](cross-case-rules.md).
 
-Member identity data (their own phone numbers, ID numbers) is never treated as an indicator.
+Member identity data (their own phone numbers, ID numbers, the plates of their own buses) is never treated as an indicator.
+
+Pseudonyms: when the report uses pseudonyms, replace every member folder name with the member label everywhere, including the paths shown in the evidence index (for example "Member B/IMG-20261120-WA0004.jpg"), because folder names often contain real names. The real paths are used only inside delegations.
+
+Boilerplate is not content: the fixed labels of a payment app, the encryption notice at the top of an exported chat, and the "SYNTHETIC TEST" mark of test data are never treated as phrases or indicators.
 
 ## 1. Driver report
 
@@ -21,9 +25,10 @@ Member identity data (their own phone numbers, ID numbers) is never treated as a
 3. Timeline: one row per incident, sorted by time. Columns: date and time (as printed, or file time marked as such), channel (voice note, chat, screenshot, photo, call memo, camera), verbatim excerpt, demand (amount, frequency, deadline), source file.
 4. Indicators table: type, value as written, normalized value, first seen, last seen, source files.
 5. What the extortioner knows: each personal detail mentioned (bus plate, route, schedule, family names, home address, school) with the source file. This is for the member's safety planning and for the police.
-6. Cupos paid: one row per readable payment capture (date, amount, currency, destination as written, source file). Unreadable captures are listed but not summed.
-7. Evidence index: file name, member folder, type, size, original times, media metadata when present, SHA-256.
-8. Gaps: unreadable, undated, inaudible, failed or inaccessible items.
+6. Cupos paid: one row per readable payment capture (date, amount, currency, destination as written, source file). Unreadable captures are listed but not summed. Payments mentioned only in a chat, a memo or a document are listed as "stated, not verified" and not summed.
+7. Payments and what followed: for each readable payment, the threats, attacks or deaths recorded after it, as dated facts ("paid S/ 140 on 16 Nov; note left at the depot on 23 Nov").
+8. Evidence index: file name, member folder (or member label), type, size, original times, media metadata when present, SHA-256.
+9. Gaps: unreadable, undated, inaudible, failed or inaccessible items.
 
 ## 2. Company report
 
@@ -32,9 +37,11 @@ Member identity data (their own phone numbers, ID numbers) is never treated as a
 3. Escalation board: one line per member with level, date reached and justifying quote or image description.
 4. Cross-member matches: grouped by strength as defined in [Cross-case rules](cross-case-rules.md), each with the members, the shared value and the source file of every occurrence.
 5. Route segments: incidents per segment between consecutive stops of the route file; uncertain locations listed apart.
-6. Per-member driver report sections 3 to 6, condensed.
-7. Combined evidence index and gaps.
-8. Closing statement: "Matches are verifiable coincidences between files. They do not establish that incidents are connected or who is responsible; that assessment belongs to the police and the prosecutor."
+6. Payments and what followed, for the whole company.
+7. Per-member driver report sections 3 to 6, condensed.
+8. Combined evidence index and gaps.
+9. Saved outputs, when Steps 9 and 11 ran: report path, copy folder with the checksum result, tag names and counts, album name and count, Word copy path.
+10. Closing statement: "Matches are verifiable coincidences between files. They do not establish that incidents are connected or who is responsible; that assessment belongs to the police and the prosecutor."
 
 ## 3. Indicator exchange file
 

@@ -16,6 +16,14 @@ Back to [SKILL.md](../SKILL.md). A match is a fact that two or more members' fil
 
 Report the strongest evidence first. Two medium matches between the same members may be described as "several content coincidences", never upgraded to strong.
 
+## Same value under different aliases
+
+Several groups often extort the same company, and they can collect through the same third-party account. When one account, file or phone number appears in files signed by different aliases, report it as one match and list every alias next to it, for example: "The account ending 0-01 appears in files signed by alias X (Member A, Member B) and in files signed by alias Y (Member F)." Never merge the aliases into one group and never say they are the same group.
+
+## Files received through a shared group chat
+
+A voice note, image or video posted in a drivers' group chat reaches every member who saves it as the same file. Report the identical file as a strong match, then add: "This file may have arrived through a shared group chat; it does not show that each member was targeted separately." Use the member statements to say how the file arrived when they mention it.
+
 ## Required wording
 
 - Use: "The collection account ending 482 appears in files of Member A (IMG_0412.jpg) and Member B (PTT-20251007.opus, 0:42)."

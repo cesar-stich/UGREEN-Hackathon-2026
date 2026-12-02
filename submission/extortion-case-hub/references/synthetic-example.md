@@ -2,124 +2,119 @@
 
 Back to [SKILL.md](../SKILL.md).
 
-> **Everything on this page is a synthetic, untested illustration.** The company, people, phone numbers, accounts, hashes, file names and quotes are invented. It was not produced on a NAS and it is not a device response. It only shows what the finished outputs are meant to look like.
+> **Everything on this page is a synthetic, untested illustration.** The company, people, phone numbers, accounts, hashes, file names and quotes are invented, and it mirrors the synthetic test set described in the [Validation plan](validation-plan.md). It was written before the testing day; it is not a device response. It only shows what the finished outputs are meant to look like.
 
 ## Scenario
 
-"Line 47 (synthetic)" is an urban bus company with one fixed route. Five members stored evidence in their own folders on the company NAS between 2026-10-05 and 2026-10-25. The administrator asks: "Give me the company extortion report for the last three weeks, with pseudonyms."
+"Línea 47 (synthetic)" is an urban bus company with one 20-stop route. Six people stored evidence in their own folders on the company NAS between 9 and 26 November 2026: the owner's office, drivers A to D and fare collector E. The owner asks: "Give me the company extortion report for this month, with pseudonyms."
 
-Processed: 5 member folders, 33 evidence files (10 voice notes, 12 screenshots, 4 payment captures, 4 photos, 2 exported chats, 1 call memo) and 1 route file.
+Processed: 6 folders and 48 files (17 voice notes and memos, 25 screenshots, receipts and photos, 2 videos, 3 exported chats, 1 PDF), plus the route file.
 
 ## Company report (excerpt)
 
-**Extortion case report - Line 47 (synthetic)**
-Period: 2026-10-05 to 2026-10-25. Members shown by pseudonym. Built from files stored on the NAS; not a police record.
+**Extortion case report - Línea 47 (synthetic)**
+Period: 2026-11-09 to 2026-11-26. Members shown by pseudonym; the owner's office is shown as "Office". Built from files stored on the NAS; not a police record. Content warning: threats, killings.
 
 ### Overview
 
 | Item | Value |
 |---|---|
-| Members affected | 5 |
-| Incidents | 16 |
-| Distinct extortioner phone numbers | 8 |
-| Distinct collection accounts | 2 |
-| Cupos paid (readable captures only) | S/ 420 from 3 captures; 1 capture unreadable and not summed |
+| Members with files | 6 (Office, Members A to E) |
+| Collection accounts | 3 (000-0000001-0-01, 000-0000007-0-01, 000-0000009-0-09) and 1 payment wallet (947 000 300) |
+| Extortioner numbers seen | 7 |
+| Aliases | "Los Malditos del Puente", "Los Tiburones del Cono", "los de la Curva" / "el Tío" |
+| Cupos paid (readable captures only) | S/ 5,420.00 from 4 captures; 1 capture unreadable and not summed |
 
 ### Escalation board
 
 | Member | Level | Reached | Justification |
 |---|---|---|---|
-| Member B | 4 Physical act | 2026-10-23 | Photo taken by the member of a handwritten note left at the depot gate (IMG_B_012.jpg). Level 1 on 2026-10-06, 17 days earlier |
-| Member A | 3 Explicit violence threat | 2026-10-15 | Voice note PTT_A_003.opus, 0:18: "si no pagas el lunes quemamos la unidad" |
-| Member C | 3 Explicit violence threat | 2026-10-20 | Received photo showing ammunition on a table (IMG_C_004.jpg) |
-| Member D | 1 Demand | 2026-10-09 | Screenshot SCR_D_001.png: single demand of S/ 5,000 |
-| Member E | 1 Demand (member statement) | 2026-10-14 | Call memo MEMO_E_001.opus recorded by the member after a call |
+| Office | 4 Physical act | 2026-11-21 | Own photo of unit 12 burned (Office/20261121_071022.jpg) and member statement: "quemaron la unidad doce" (Office/Voz 004.m4a). Level 3 on 14 Nov: printed letter, "empezaremos a quemar sus unidades" |
+| Member B | 4 Physical act | 2026-11-23 | Handwritten note left at the depot gate, own photo at 02:14 (Member B/20261123_021455.jpg). Levels 1 to 3 on 10 Nov: 13 days |
+| Member C | 4 Physical act | 2026-11-26 | Own photos of the bullet impacts on his coaster (Member C/20261126_064210.jpg) and member statement (Member C/Voz 006.m4a) |
+| Member E | 4 Physical act (member statement) | 2026-11-22 | "Hoy mataron a mi hijo Kevin" (Member E/Voz 008.m4a). Level 2 on 18 Nov: "Sabemos en qué instituto estudia tu hijo" |
+| Member A | 3 Explicit violence threat | 2026-11-10 | "Si no, ponte al día o te quemamos el carro" (Member A/Screenshot_20261110-213318_WhatsApp.jpg) |
+| Member D | 2 Personal pressure | 2026-11-12 | Plate and meeting place named; photo of his house on 15 Nov. Member statement on 19 Nov: stopped working |
+
+Killings appear only as statements: the Office reports that Member B was killed on 25 Nov (Office/Voz 005.m4a); Member E reports that his son was killed on 22 Nov. The report does not say who caused them.
 
 ### Cross-member matches
 
 **Strong**
 
-1. Same collection account. The account 000-0000001-0-01 appears in files of Member A (SCR_A_002.png; PAY_A_001.png) and Member B (PTT_B_002.opus, 0:42; PAY_B_001.png). The threats reached them from different phone numbers (999 000 111 and 999 000 112 for A; 999 000 221, 999 000 222 and 999 000 223 for B).
-2. Identical file. IMG_B_009.jpg in the folder of Member B and IMG_C_004.jpg in the folder of Member C are the same file (same duplicate group, SHA-256 beginning 5f2c...e91a). Each member received it from a different number.
+1. Same collection account. 000-0000001-0-01 appears in files signed "Los Malditos del Puente" (Member A: Screenshot_20261110-213318_WhatsApp.jpg and two receipts; Member B: exported chat, 10 Nov 20:19, and one receipt) and in files signed "Los Tiburones del Cono" (Office: exported chat, 16 Nov 10:46, and the S/ 5,000 receipt). Two different aliases collect into one account. Accounts are often third-party accounts: this suggests a connection, it does not prove one, and the groups are not merged.
+2. Identical files. Member B/VID-20261120-WA0003.mp4 and Member C/VID-20261120-WA0014.mp4 are the same video (SHA-256 beginning 5740516...), and Member B/IMG-20261120-WA0004.jpg and Member C/IMG-20261120-WA0015.jpg are the same photo of a burning bus. They arrived from different numbers.
+3. Identical file. Member A/PTT-20261125-WA0021.opus and Member C/PTT-20261125-WA0019.opus are the same voice note. Member C states it was posted in the drivers' group chat, so it does not show that each member was targeted separately.
 
 **Medium**
 
-3. Same alias. "los sinteticos del norte" appears in files of Member A (PTT_A_001.opus, 0:05) and Member B (CHAT_B_001.txt, line 14).
-4. Same demand pattern. Member A and Member B were both told S/ 20 per bus per day, payable every Monday.
+4. Several content coincidences between Member A and Member B: the alias "Los Malditos del Puente", the phrase "ponte al día o te quemamos el carro" and the same demand pattern (S/ 20 per bus per day, S/ 140 every Monday).
+5. Same alias "los de la Curva" / "el Tío": Member A (statement, Voz 002.m4a) and Member D (Screenshot_20261112-184510_WhatsApp.jpg, exported chat, voice note).
 
-**No match found**
+**Low**
 
-- Member D: account 000-0000009-0-09, alias "el tio", number 999 000 441. None of these values appears in any other member folder.
-- Member E: no account, alias, file or phrase shared with another member. Same district and same week as Member A are context only and are not a match.
+6. The number 947 000 223 appears in files of Member B and Member E. Numbers are disposable; this is not a link on its own.
 
-Collection accounts are often third-party accounts and numbers can be spoofed. Matches are verifiable coincidences between files. They do not establish that incidents are connected or who is responsible; that assessment belongs to the police and the prosecutor.
+**Not matches:** the account 000-0000007-0-01 (Member C) differs by one digit; "si no pagas ya sabes" (Members D and E) has only 5 words; Members A and E mention the same district in the same week, which is context only.
+
+Matches are verifiable coincidences between files. They do not establish that incidents are connected or who is responsible; that assessment belongs to the police and the prosecutor.
+
+### Payments and what followed
+
+| Member | Paid | Afterwards |
+|---|---|---|
+| Office | S/ 5,000.00 on 17 Nov (Screenshot_20261117-101544_BilleteraSur.jpg) | Unit 12 burned on 20 Nov (statement); a driver killed on 25 Nov (statement) |
+| Member B | S/ 140.00 on 16 Nov | Photo of his street and mention of his daughter on 19 Nov; note at the depot on 23 Nov |
+| Member A | S/ 140.00 on 16 Nov and 23 Nov | Group voice note after a driver was killed, 25 Nov |
 
 ### Route segments
 
-Route file: ROUTE_LINE47.md, 20 stops. Seven incidents mention a place.
+Route file: Ruta-Linea47.txt, 20 stops.
 
 | Segment | Incidents | Sources |
 |---|---|---|
-| Stop 12 Mercado to Stop 13 Puente | 4 | PTT_A_003.opus, SCR_B_003.png, IMG_B_007.jpg, PTT_C_001.opus |
-| Stop 05 Colegio to Stop 06 Grifo | 1 | SCR_D_002.png |
-| Stop 01 Terminal (depot) | 1 | IMG_B_012.jpg |
-| Uncertain location | 1 | PTT_A_004.opus says "la curva"; no stop with that name in the route file |
+| Stop 12 Mercado to Stop 13 Puente | 4 | Member A voice note (13 Nov); Member B chat (19 Nov); Office statement, unit 12 burned (20 Nov); Member C statement, shooting (26 Nov) |
+| Stop 09 Hospital to Stop 10 Fábrica | 1 | Office statement (25 Nov) |
+| Stop 05 Colegio to Stop 06 Grifo | 1 | Member D screenshot (12 Nov) |
+| Stop 01 Terminal | 1 | Member B statement (23 Nov) |
+| Uncertain location | – | "la curva" (Members A and D): no stop with that name in the route file |
 
-### What the extortioner knows
+### What the extortioner knows (excerpt)
 
 | Member | Detail mentioned | Source |
 |---|---|---|
-| Member A | Bus plate, route number, the time the first trip leaves | PTT_A_002.opus |
-| Member B | Bus plate, home district, that a daughter attends a school (name withheld in this report) | CHAT_B_001.txt, lines 20 to 22; IMG_B_007.jpg is a photo of the bus at a stop |
-| Member C | Bus plate | PTT_C_001.opus |
-
-### Camera events
-
-Depot gate camera, 2026-10-23, 02:10 to 02:25, America/Lima: one Vehicle event at 02:13 (motorcycle, plate not recognized) and one Human event at 02:14 (stranger). Recorded near the time Member B reported the note at the gate. This is not proof of who left it.
-
-### Cupos paid
-
-| Member | Date | Amount | Destination as written | Source |
-|---|---|---|---|---|
-| Member A | 2026-10-12 | S/ 140 | 000-0000001-0-01 | PAY_A_001.png |
-| Member A | 2026-10-19 | S/ 140 | 000-0000001-0-01 | PAY_A_002.png |
-| Member B | 2026-10-12 | S/ 140 | 000-0000001-0-01 | PAY_B_001.png |
-| Member B | unreadable | unreadable | unreadable | PAY_B_002.png (not summed) |
-
-### Evidence index (first rows)
-
-| File | Folder | Type | Original time | SHA-256 |
-|---|---|---|---|---|
-| PTT_A_001.opus | Member A | audio, 0:31 | 2026-10-06 21:14 | 1a7d...03c2 (synthetic) |
-| SCR_A_002.png | Member A | image | 2026-10-08 07:02 | 9be0...44af (synthetic) |
-| IMG_B_009.jpg | Member B | image | 2026-10-19 22:40 | 5f2c...e91a (synthetic) |
-| IMG_C_004.jpg | Member C | image | 2026-10-20 06:15 | 5f2c...e91a (synthetic) |
+| Office | Number of units and where the office is | PTT-20261115-WA0006.opus |
+| Member A | Plate, line and departure time | PTT-20261109-WA0004.opus |
+| Member B | Plate, his street, that his daughter attends a school (name withheld in this report) | Exported chat, 10 and 19 Nov; IMG-20261119-WA0022.jpg |
+| Member E | His son's institute and schedule | Screenshot_20261118-221402_WhatsApp.jpg |
 
 ### Gaps
 
-- PTT_E_002.opus: inaudible; no text extracted.
-- SCR_E_003.png: cropped screenshot with no visible date; placed in the timeline by file time and marked "undated".
-- PAY_B_002.png: amount and destination unreadable; not summed.
-- PTT_A_004.opus: location "la curva" is uncertain.
+- Member E/PTT-20261120-WA0002.opus: inaudible; no text kept.
+- Member E/recorte_amenaza.jpg: no visible date; placed by file time and marked "undated".
+- Member B/Screenshot_20261123-094410_BilleteraSur.jpg: amount and destination unreadable; not summed.
+- "la curva": uncertain location.
 
 ## Indicator exchange file (excerpt)
 
-Anonymized extortion indicator file. Issuer: "Urban bus company 1 (synthetic)". Period 2026-10-05 to 2026-10-25.
+Anonymized extortion indicator file. Issuer: "Urban bus company 1 (synthetic)". Period 2026-11-09 to 2026-11-26.
 
-- Collection accounts (normalized digits): 0000000001001; 0000000009009.
-- Threat file hashes: 5f2c...e91a (image).
-- Aliases: "los sinteticos del norte"; "el tio".
-- Demand patterns: S/ 20 per bus per day, Mondays; single demand S/ 5,000.
-- Route segments: Stop 12 Mercado to Stop 13 Puente, 4 incidents.
-- Extortioner phone numbers (low reliability, disposable): 8 values.
+- Collection accounts (digits only): 0000000001001; 0000000007001; 0000000009009. Wallet: 947000300.
+- Threat file hashes: 5740516... (video); fb98951c... (image); 852b3a3c... (voice note).
+- Aliases: "los malditos del puente"; "los tiburones del cono"; "los de la curva"; "el tio".
+- Demand patterns: S/ 20 per bus per day, paid on Mondays; S/ 30,000 registration; S/ 5,000 single demand.
+- Route segments: Mercado - Puente, 4 incidents.
+- Extortioner phone numbers (low reliability, disposable): 7 values.
 
-No member names, member numbers, bus plates, file paths or file contents are included.
+No member names, member numbers, plates of member buses, file paths or file contents are included.
 
 ## Cross-company check (excerpt)
 
-The administrator of "Line 12 (synthetic)" places that file on their own NAS and asks for a cross-check. Result:
+The owner places "Indicadores-Linea12.md", received from another company, on the NAS and asks for a cross-check. Result:
 
-- Strong: the collection account 0000000001001 is also present in the file shared by another company; in Line 12 it appears in the files of Member K (SCR_K_005.png).
-- No other value in the shared file appears in the Line 12 case folders.
+- Strong: the account 0000000001001 and the video hash 5740516... are also present in the file shared by another company.
+- Medium: the alias "los malditos del puente" and the demand pattern S/ 20 per bus per day on Mondays are also present.
+- Low: the number 947000221 is also present.
+- No other value of the shared file appears in the Línea 47 folders, including an account that differs by one digit.
 
 The same closing statement applies: a shared value is a coincidence to hand to the authorities, not a conclusion.

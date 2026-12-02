@@ -1,6 +1,6 @@
 ---
 name: extortion-case-hub
-description: Private, on-device extortion case hub for urban public transport companies whose drivers and fare collectors receive "cupo" (protection money) threats. It turns the voice notes, chat screenshots, exported chats, photos, payment captures and optional camera events that members store on the company NAS into hash-verified reports - one per driver for the police complaint, and one per company with cross-member indicator matches, escalation levels, cupos paid and the route segments where incidents cluster - plus an anonymized indicator file other transport companies can cross-check. Use when a transport company owner, manager or driver says they are being extorted or threatened, asks for an extortion or cupo report, asks what is new since the last report, or wants to compare their case indicators with another company.
+description: Private, on-device extortion case hub for urban public transport companies whose drivers and fare collectors receive "cupo" (protection money) threats. It turns the voice notes, chat screenshots, exported chats, photos, payment captures and optional camera events that members store on the company NAS into hash-verified reports - one per driver for the police complaint, and one per company with cross-member indicator matches, escalation levels, cupos paid and the route segments where incidents cluster - plus an anonymized indicator file other transport companies can cross-check. With approval it saves the report, keeps hash-checked copies of the originals, tags the cited files, builds a photo album and writes a Word copy. Use when a transport company owner, manager or driver says they are being extorted or threatened, asks for an extortion or cupo report, asks what is new since the last report, or wants to compare their case indicators with another company.
 ---
 
 # Goal
@@ -22,13 +22,14 @@ Ask only what the chosen mode needs, in the language of the user, and keep answe
 
 1. **Mode** (required): driver report, company report, update since the last report, export indicator file, or cross-check another company file.
 2. **Evidence folders** (required): the company case folder and the member subfolders the user names. For a driver report, only that member folder. Do not guess paths and do not add folders the user did not name.
-3. **Period** (required): start and end dates. In update mode, the date of the previous report, which the user gives or which appears in a saved report the user points to.
+3. **Period** (required): start and end dates. In update mode, the date of the previous report, which the user gives or which appears in a saved report the user points to. If the evidence was copied to the NAS recently, file dates can show the copy date instead of the date of the threat; dates written in file names, screenshots, chats and photo metadata are still used for the timeline.
 4. **Route file** (optional, company report): a document the company keeps with the ordered list of stops and main streets of its route.
 5. **Audio language** (required when there are voice notes): normally Spanish; the transcription action uses `other` for Spanish.
 6. **Names in the company report** (required for company report and export): real member names or pseudonyms such as Member A. Default to pseudonyms when the user does not choose.
 7. **Cameras** (optional): whether the depot or offices have cameras on the NAS, with the date, time window and camera location of any in-person incident.
 8. **Output folder** (only for saving): a NAS folder the user names.
 9. **Other company file** (only for cross-check mode): the NAS path where the user placed the indicator file received from another company.
+10. **Extras after saving** (optional): whether to tag the cited files, build a photo album of the photo evidence and write a Word copy of the report, and the case name to use in tag and album names. Each extra needs platform approval.
 
 Never ask for passwords, banking credentials or any contact detail of the extortioner.
 
@@ -42,7 +43,7 @@ Never ask for passwords, banking credentials or any contact detail of the extort
 - `ug-document` → `document-agent`
 - `ug-surveillance` → `security-monitor-agent`
 
-Actions relied on at generation time: `find`, `stat`, `sha256sum`, `mkdir`, `cpmv` with copy type (ug-filesystem); `batch-transfer` in copy mode (file-workflow); `scan-dedupe`, `mediainfo` (ug-filemgr); `vision-ocr`, `vision-vlm` (ug-photo); `audio-transcription`, `process-materials`, `save-text` (ug-knowledge); `qa` with the extraction intent and `writing` with the formal style (ug-document); `event-timeline`, `event-evidence` (ug-surveillance).
+Actions relied on at generation time: `find`, `stat`, `sha256sum`, `mkdir`, `cpmv` with copy type (ug-filesystem); `batch-transfer` in copy mode (file-workflow); `scan-dedupe`, `mediainfo`, `tag-add`, `tag-add-file` (ug-filemgr); `vision-ocr`, `vision-vlm`, `search-picture`, `create-album` (ug-photo); `audio-transcription`, `process-materials`, `save-text` (ug-knowledge); `qa` with the extraction intent, and `writing` with the formal style or with finished content for a Word copy (ug-document); `event-timeline`, `event-evidence` (ug-surveillance).
 
 Read these references when building reports:
 
@@ -53,6 +54,7 @@ Read these references when building reports:
 - [Validation plan](references/validation-plan.md): test cases with known expected results.
 - [Problem context](references/peru-context.md): background on cupo extortion of public transport in Peru, for readers outside the country.
 - [Setup and roles](references/setup-and-roles.md): how the company prepares member folders, phone backup and the route file; read it when the user asks how to start.
+- [Disclosures](references/disclosures.md): what was developed for the Hackathon, third-party components and licenses, and AI tools used.
 
 # Workflow
 
@@ -62,7 +64,7 @@ The parent Skill only delegates. It never runs CLI actions itself and must not c
 
 `delegate --target file-agent --instruction 'Inside only the evidence folders the user named in this conversation, find every audio, image, video, text and document file created or modified between the start and end dates the user confirmed. Return for each file the real path, the member subfolder it belongs to, file type, size, creation time and modification time. Then run one duplicate scan across all of these member folders together and return every group of identical files, showing which member folders contain each copy. Do not open, change, move, rename or delete anything and do not search outside these folders. If there are no results, say explicitly that zero files matched.'`
 
-- Zero files reported explicitly: say nothing was found for those folders and dates, show what was searched and stop. Do not widen the folders or dates on your own.
+- Zero files reported explicitly: say nothing was found for those folders and dates, show what was searched and stop. Do not widen the folders or dates on your own. If the user says the evidence was copied to the NAS recently, ask whether to repeat the inventory with the copy dates; never change the dates without the user.
 - Empty or unparseable result without an explicit zero: report that the inventory could not be verified and stop.
 - An identical file found in two or more member folders is recorded as a cross-member match (see [Cross-case rules](references/cross-case-rules.md)). Read one copy per group and list every copy in the evidence index.
 - Large sets: send at most 20 images, 10 audio files or 60 documents per delegation, in time order, and tell the user how many batches there are.
@@ -104,7 +106,11 @@ Using only facts returned by the upstream steps, build the requested output with
 - what the extortioner knows about each member (plates, route, family names, addresses mentioned);
 - escalation level per member with the quote or image that justifies it;
 - cupos paid, summed per currency only from readable payment captures;
+- payments and what followed: each readable payment next to the threats, attacks or deaths recorded after it, as dated facts;
 - company report only: cross-member matches by strength, incidents per route segment, and members shown by pseudonym unless the user chose real names;
+- the same account, file or phone number found under different aliases is listed once, with every alias next to it; groups are never merged;
+- deaths and injuries are reported only as statements of a member or of the company, with the source file, never with a conclusion about who caused them;
+- with pseudonyms, member folder names are replaced by the member label everywhere, including the paths shown in the evidence index;
 - gaps: unreadable, undated, inaudible, uncertain location, inaccessible folders and failed files.
 
 Show the result in the language of the user with a short content warning, and state that matches are facts for the authorities to assess, not conclusions.
@@ -131,15 +137,25 @@ A copy is verified only when both checksums match. A saved note is not proof tha
 
 The Skill never sends the indicator file anywhere. People decide whether and how to hand it over.
 
+## Step 11: tags, photo album and Word copy (approval required, optional)
+
+Only after Step 9 finished and the user asked for these extras. Each one is independent: a failed or cancelled extra does not change the saved report or the verified copies. Tagging adds a NAS label to a file without changing its content.
+
+1. `delegate --target file-agent --instruction 'Create a tag named Extorsion followed by the case name the user gave, in red, unless a tag with that name already exists, and bind it to exactly these original files cited in the report: every real path in the evidence index. Then create or reuse a tag named Extorsion nivel 4 and bind it only to these files: the real paths of the files that justify a level 4 entry in the escalation board. Do not remove, rename or delete any tag or file. Return each tag name and how many files it was bound to.'`
+2. `delegate --target photo-agent --instruction 'Search the photo library for exactly these image files cited in the extortion report, by file name: the image file names in the evidence index, listed one by one. Return the matched photos with their real paths and the result reference. If every matched path is inside the case folder the user named, create one regular album named Extorsion followed by the case name and the words evidencia fotografica, from that result reference, and return the album name and photo count. If no photo matches, say that the case folder is not in the photo library scope and create nothing.'`
+3. `delegate --target document-agent --instruction 'Write the following finished report as a Word document copy with the professional style and the title Informe de extorsion, without adding facts, removing quotes or changing numbers, dates, hashes, file names or pseudonyms: the full report built in this conversation. Return the path of the document copy.'`
+
+Report each tag name and count, the album name and count, and the document path exactly as returned. If the album search finds no photos, tell the user that the case folder must be added to the photo library scope on the NAS before an album can be created.
+
 # Completion and failure
 
 Check every delegation result before starting dependent work.
 
-- `completed`: continue only when the result contains what the next step needs (paths after Step 1, text after Steps 2 to 4, checksums after Step 6, a saved path or copy list after Steps 8 and 9). If a required value is missing, say the step completed without usable data and stop the steps that depend on it; never guess or fill in content.
+- `completed`: continue only when the result contains what the next step needs (paths after Step 1, text after Steps 2 to 4, checksums after Step 6, a saved path or copy list after Steps 8 and 9, tag counts, an album name or a document path after Step 11). If a required value is missing, say the step completed without usable data and stop the steps that depend on it; never guess or fill in content.
 - `failed`: stop the dependent steps, tell the user which step and which expert failed and the safe error facts, and keep everything already confirmed. A failed transcription or camera query becomes a gap; it does not block the rest of the report.
 - `cancelled`: report the step as not done. Do not retry automatically, because a repeated save or copy can duplicate files. Offer to try again only if the user asks.
 - `waiting_user`: relay the question of the expert, wait for the answer and let the same delegation resume; do not start a parallel task.
-- `waiting_approval`: writing a draft, saving and copying need platform approval. Wait for the platform approval flow; agreement in the chat is not a substitute. After it resumes, check the final terminal result before saying anything was written, saved or copied.
+- `waiting_approval`: writing a draft, saving, copying, tagging, creating an album and writing a Word copy need platform approval. Wait for the platform approval flow; agreement in the chat is not a substitute. After it resumes, check the final terminal result before saying anything was written, saved or copied.
 
 Partial results: list separately what was processed, what failed, what is waiting and what was blocked; every count and total must say it covers only processed files.
 
