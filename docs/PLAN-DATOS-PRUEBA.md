@@ -1,6 +1,16 @@
 # Plan maestro de datos de prueba (Ronda 2)
 
-Documento interno, 1 dic 2026. Define la historia, cada evidencia, las respuestas correctas y cómo se prueba en el NAS. Todo es sintético y marcado como tal. Nada de esto se genera hasta que el autor lo apruebe.
+Documento interno, 1 dic 2026. Define la historia, cada evidencia, las respuestas correctas y cómo se prueba en el NAS. Todo es sintético y marcado como tal.
+
+> **Actualización (2 dic):** el dataset ya está generado en [`datos-prueba/`](../datos-prueba/LEEME.md). Durante la generación cambiaron algunos detalles para que la transcripción y el OCR fueran confiables:
+> - "Los Cuervos del Puente" pasó a ser **"Los Malditos del Puente"**, y "Los del Cono" pasó a ser **"Los Tiburones del Cono"**.
+> - La frase compartida ahora es **"ponte al día o te quemamos el carro"**.
+> - La trampa de distrito usa **"Comas"**.
+> - La cuenta ya no se dicta por audio (va en texto).
+> - El teléfono presente en el archivo de Línea 12 es el 947 000 221.
+> - Las fechas en que se alcanzan los niveles de A y D se adelantaron.
+>
+> Los valores definitivos están en [`datos-prueba/RESPUESTAS-ESPERADAS.md`](../datos-prueba/RESPUESTAS-ESPERADAS.md), que prevalece sobre este plan donde difieran.
 
 ---
 
