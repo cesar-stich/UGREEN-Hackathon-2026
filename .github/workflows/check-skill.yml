@@ -1,0 +1,31 @@
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  skill:
+    name: Official Skill checker (static, read-only)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Delivered Skill (extorsion-case 1.0.8)
+        run: scripts/check-skill.sh release/extorsion-case
+      - name: Full design (v2)
+        run: scripts/check-skill.sh design-v2/extortion-case-hub
+      - name: The ZIP in release/ is the delivered one
+        run: echo "d15fd238fcf73b8d9ab42d3ea70566d514003df310ebd9a297d42a8cc5c6b7f4  release/extorsion-case-1.0.8.zip" | sha256sum -c -
+
+  evidence:
+    name: Fingerprints and links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recompute the 48 SHA-256 and compare them with the saved cards
+        run: python3 tools/verify_fingerprints.py
+      - name: Every relative link and image exists
+        run: python3 tools/ci/check_links.py .

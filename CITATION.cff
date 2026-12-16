@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use or refer to this project, please cite it as below."
+title: "Extortion Case Hub: an AI Skill for the UGREEN AI NAS that organises and connects extortion evidence for bus companies"
+type: software
+authors:
+  - given-names: Cesar
+    alias: cesar-stich
+repository-code: "https://github.com/cesar-stich/UGREEN-Hackathon-2026"
+url: "https://www.youtube.com/watch?v=B6kiRHxtdFo"
+license: MIT
+version: "1.0.8"
+keywords:
+  - UGREEN AI NAS
+  - Uliya
+  - AI Skill
+  - extortion
+  - digital evidence
+  - SHA-256
+  - Peru

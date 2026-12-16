@@ -503,6 +503,7 @@ def build_docs(out, video_sha=None):
         ("14/11/26, 08:41", S501, "Treinta mil y trabaja tranquilo"),
         ("14/11/26, 08:55", "Víctor Palacios", "No tengo esa plata, somos una empresa chica, los choferes apenas sacan para comer"),
         ("14/11/26, 09:02", S501, "No es mi problema. Tiene hasta el martes"),
+        ("15/11/26, 19:05", S501, "<Multimedia omitido>"),
         ("15/11/26, 19:10", S501, "<Multimedia omitido>"),
         ("15/11/26, 19:11", S501, "Ahí le dejo el código para que pague con el celular"),
         ("16/11/26, 10:20", "Víctor Palacios", "Puedo juntar cinco mil, nada más"),
@@ -534,7 +535,7 @@ Archivo de prueba (SYNTHETIC TEST). No contiene nombres, teléfonos ni archivos 
 
 ## Huellas SHA-256 de archivos de amenaza recibidos por los miembros
 {sha_line}
-- 9c1f0e7a4b2d8c6e5f3a1b0c9d8e7f6a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d0e  (imagen)
+- 43b479693b9e603235ca69a293e0106c2814fb2cd99b0fcec676a4eed8c3a87c  (imagen)
 
 ## Alias y nombres de grupo (normalizados)
 - los malditos del puente
@@ -560,6 +561,7 @@ Archivo de prueba (SYNTHETIC TEST). No contiene nombres, teléfonos ni archivos 
 
 
 def build_acta(path):
+    """Superseded on 2 Dec 2026 by post_acta.py (incident places, Lima metadata, wrapped lines); kept for reference."""
     from reportlab.lib.pagesizes import A4
     from reportlab.lib.units import cm
     from reportlab.pdfgen import canvas

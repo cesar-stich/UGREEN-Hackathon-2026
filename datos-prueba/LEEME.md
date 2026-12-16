@@ -9,16 +9,20 @@ Todo en esta carpeta es **sintético**: la empresa "Línea 47", las bandas "Los 
 | `paquetes/Caso-Linea47.zip` | El caso: 6 carpetas de miembros (48 evidencias), la carpeta vacía `F-Nuevo-Ingreso` y `Ruta-Linea47.txt` | Sí |
 | `paquetes/Intercambio.zip` | `Indicadores-Linea12.md`, el archivo que "envía" otra empresa | Sí |
 | `paquetes/Nuevos.zip` | 3 archivos para el modo "solo lo nuevo" (se copian después del primer informe) | Sí, en la prueba T5 |
+| `paquetes/*-planB-m4a.zip` | Plan B: el mismo caso y los mismos nuevos, con las notas de voz de WhatsApp en `.m4a` | Solo si el NAS no acepta `.opus` (prueba T0) |
 | `dataset/` | Los mismos archivos sin comprimir, para revisarlos | No (usa los ZIP) |
 | `RESPUESTAS-ESPERADAS.md` | Hoja de corrección: coincidencias, trampas, niveles, tramos, pagos, vacíos | **Nunca** |
+| `EXPECTED-RESULTS.md` | Resumen en inglés para los jueces: cómo montar el caso, pedidos en inglés y resultados esperados | **Nunca** |
 | `manifiesto.csv` | Lista de los 53 archivos con fecha, tamaño y SHA-256 | No |
 | `QA-REPORTE.md` | Control de calidad local: OCR, transcripción, duplicados y frases repetidas | No |
 | `hoja-de-contactos.jpg` | Vista rápida de las 53 evidencias | No |
 | `generador/` | El código que genera todo (se puede volver a generar) | No |
 
-La guía paso a paso del día de prueba está en [`docs/GUIA-DIA-NAS.md`](../docs/GUIA-DIA-NAS.md). La historia completa y el diseño están en [`docs/PLAN-DATOS-PRUEBA.md`](../docs/PLAN-DATOS-PRUEBA.md).
+La guía paso a paso del día de prueba está en [`docs/GUIA-DIA-NAS.md`](../archive/working-notes-es/GUIA-DIA-NAS.md). La historia completa y el diseño están en [`docs/PLAN-DATOS-PRUEBA.md`](../archive/working-notes-es/PLAN-DATOS-PRUEBA.md).
 
 ## La historia en corto
+
+**Todas las amenazas son de muerte** (por ejemplo, "págame la cuota del día, o te matamos cuando estés conduciendo"): el dueño, los choferes y el cobrador reciben las suyas por separado.
 
 **Tres bandas extorsionan a la misma empresa:**
 - Los Malditos del Puente cobran S/ 20 diarios a los choferes.
@@ -58,12 +62,17 @@ Las fechas de los archivos siguen la cronología (9 al 29 de noviembre de 2026, 
 `QA-REPORTE.md`: todo OK.
 - **OCR y transcripción:** el OCR local leyó todas las cuentas, montos, placas y alias plantados, y la transcripción local de los audios recuperó las palabras clave. El comprobante "ilegible" no se puede leer, a propósito.
 - **Anonimización:** no quedó legible ningún letrero ni marca real.
-- **Duplicados y frases:** solo los 3 grupos plantados comparten hash, y la única frase de 6 o más palabras repetida entre personas es la plantada ("ponte al día o te quemamos el carro"), además de textos fijos de la interfaz.
+- **Duplicados y frases:** solo los 3 grupos plantados comparten hash, y la única frase de 6 o más palabras repetida entre personas es la plantada ("págame la cuota del día, o te matamos"), además de textos fijos de la interfaz.
 - **Límite:** el NAS usa sus propios modelos; esto solo garantiza que el material es legible.
 
 ## Cómo se generó
 
-`generador/build.py` arma todo; `generador/qa.py` lo verifica.
+`generador/build.py` arma todo; `generador/qa.py` lo verifica. Después, el 2 de diciembre se aplicaron estos pasos, que también están en `generador/`:
+
+1. `post_debadge.py dataset`: difumina los logotipos de marcas de vehículos en 4 fotos y conserva el EXIF.
+2. `post_acta.py <ruta del acta>`: rehace el acta con los paraderos de cada hecho, fecha interna del 26/11 y líneas que ya no se cortan.
+3. `rebuild_zips.py datos-prueba`: restaura la hora de Lima de cada archivo desde `manifiesto.csv`, actualiza tamaños y SHA-256, vuelve a crear la carpeta vacía `F-Nuevo-Ingreso` (git no guarda carpetas vacías) y rehace los ZIP.
+4. `planb_m4a.py datos-prueba <carpeta temporal>`: arma los ZIP del plan B.
 
 | Parte | Cómo se hizo |
 |---|---|

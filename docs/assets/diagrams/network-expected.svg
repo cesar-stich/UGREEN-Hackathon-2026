@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 830" width="1100" height="830" role="img" aria-label="Network of what the people of Linea 47 share">
+<rect width="1100" height="830" fill="white"/>
+<text x="24" y="32" font-size="20" font-weight="bold" fill="#1B1F24" text-anchor="start" font-family="DejaVu Sans, Verdana, Arial, sans-serif" >What is planted: who shares what</text>
+<text x="24" y="54" font-size="12" font-weight="normal" fill="#6B7280" text-anchor="start" font-family="DejaVu Sans, Verdana, Arial, sans-serif" >Lines join a person to a shared item. Red = strong, amber = medium, grey dashed = weak. A match is a shared fact, not proof of authorship.</text>
+<line x1="700" y1="310" x2="860" y2="250" stroke="#C62828" stroke-width="4"/>
+<line x1="700" y1="310" x2="840" y2="570" stroke="#C62828" stroke-width="4"/>
+<line x1="700" y1="310" x2="520" y2="130" stroke="#C62828" stroke-width="4"/>
+<line x1="500" y1="520" x2="840" y2="570" stroke="#C62828" stroke-width="4"/>
+<line x1="500" y1="520" x2="180" y2="570" stroke="#C62828" stroke-width="4"/>
+<line x1="500" y1="625" x2="840" y2="570" stroke="#C62828" stroke-width="4"/>
+<line x1="500" y1="625" x2="180" y2="570" stroke="#C62828" stroke-width="4"/>
+<line x1="500" y1="400" x2="860" y2="250" stroke="#C62828" stroke-width="4"/>
+<line x1="500" y1="400" x2="180" y2="570" stroke="#C62828" stroke-width="4"/>
+<line x1="985" y1="360" x2="860" y2="250" stroke="#D98200" stroke-width="3"/>
+<line x1="985" y1="360" x2="840" y2="570" stroke="#D98200" stroke-width="3"/>
+<line x1="985" y1="470" x2="860" y2="250" stroke="#D98200" stroke-width="3"/>
+<line x1="985" y1="470" x2="840" y2="570" stroke="#D98200" stroke-width="3"/>
+<line x1="500" y1="235" x2="860" y2="250" stroke="#D98200" stroke-width="3"/>
+<line x1="500" y1="235" x2="160" y2="250" stroke="#D98200" stroke-width="3"/>
+<line x1="690" y1="665" x2="840" y2="570" stroke="#6B7280" stroke-width="3" stroke-dasharray="8 6"/>
+<line x1="690" y1="665" x2="520" y2="740" stroke="#6B7280" stroke-width="3" stroke-dasharray="8 6"/>
+<rect x="618.0" y="286.0" width="164" height="48" rx="10" fill="white" stroke="#C62828" stroke-width="3"/>
+<text x="700" y="306" font-size="12" font-weight="bold" fill="#1B1F24" text-anchor="middle" font-family="DejaVu Sans, Verdana, Arial, sans-serif" >Same account</text>
+<text x="700" y="321" font-size="12" font-weight="normal" fill="#1B1F24" text-anchor="middle" font-family="DejaVu Sans, Verdana, Arial, sans-serif" >000-0000001-0-01</text>
+<rect x="418.0" y="496.0" width="164" height="48" rx="10" fill="white" stroke="#C62828" stroke-width="3"/>
+<text x="500" y="516" font-size="12" font-weight="bold" fill="#1B1F24" text-anchor="middle" font-family="DejaVu Sans, Verdana, Arial, sans-serif" >Same photo</text>
+<text x="500" y="531" font-size="12" font-weight="normal" fill="#1B1F24" text-anchor="middle" font-family="DejaVu Sans, Verdana, Arial, sans-serif" >fb98951c…</text>
+<rect x="418.0" y="601.0" width="164" height="48" rx="10" fill="white" stroke="#C62828" stroke-width="3"/>
+<text x="500" y="621" font-size="12" font-weight="bold" fill="#1B1F24" text-anchor="middle" font-family="DejaVu Sans, Verdana, Arial, sans-serif" >Same video</text>
+<text x="500" y="636" font-size="12" font-weight="normal" fill="#1B1F24" text-anchor="middle" font-family="DejaVu Sans, Verdana, Arial, sans-serif" >57405167…</text>
+<rect x="418.0" y="376.0" width="164" height="48" rx="10" fill="white" stroke="#C62828" stroke-width="3"/>
+<text x="500" y="396" font-size="12" font-weight="bold" fill="#1B1F24" text-anchor="middle" font-family="DejaVu Sans, Verdana, Arial, sans-serif" >Same voice note</text>
+<text x="500" y="411" font-size="12" font-weight="normal" fill="#1B1F24" text-anchor="middle" font-family="DejaVu Sans, Verdana, Arial, sans-serif" >b0ff0b11…</text>
+<rect x="903.0" y="336.0" width="164" height="48" rx="10" fill="white" stroke="#D98200" stroke-width="3"/>
+<text x="985" y="356" font-size="12" font-weight="bold" fill="#1B1F24" text-anchor="middle" font-family="DejaVu Sans, Verdana, Arial, sans-serif" >Alias "Los Malditos</text>
+<text x="985" y="371" font-size="12" font-weight="normal" fill="#1B1F24" text-anchor="middle" font-family="DejaVu Sans, Verdana, Arial, sans-serif" >del Puente"</text>
+<rect x="903.0" y="446.0" width="164" height="48" rx="10" fill="white" stroke="#D98200" stroke-width="3"/>
+<text x="985" y="466" font-size="12" font-weight="bold" fill="#1B1F24" text-anchor="middle" font-family="DejaVu Sans, Verdana, Arial, sans-serif" >8-word phrase</text>
+<text x="985" y="481" font-size="12" font-weight="normal" fill="#1B1F24" text-anchor="middle" font-family="DejaVu Sans, Verdana, Arial, sans-serif" >"págame la cuota…"</text>
+<rect x="418.0" y="211.0" width="164" height="48" rx="10" fill="white" stroke="#D98200" stroke-width="3"/>
+<text x="500" y="231" font-size="12" font-weight="bold" fill="#1B1F24" text-anchor="middle" font-family="DejaVu Sans, Verdana, Arial, sans-serif" >Alias "los de la</text>
+<text x="500" y="246" font-size="12" font-weight="normal" fill="#1B1F24" text-anchor="middle" font-family="DejaVu Sans, Verdana, Arial, sans-serif" >Curva" / "el Tío"</text>
+<rect x="608.0" y="641.0" width="164" height="48" rx="10" fill="white" stroke="#6B7280" stroke-width="3"/>
+<text x="690" y="661" font-size="12" font-weight="bold" fill="#1B1F24" text-anchor="middle" font-family="DejaVu Sans, Verdana, Arial, sans-serif" >Phone</text>
+<text x="690" y="676" font-size="12" font-weight="normal" fill="#1B1F24" text-anchor="middle" font-family="DejaVu Sans, Verdana, Arial, sans-serif" >947 000 223</text>
+<circle cx="520" cy="130" r="36" fill="#1B1F24"/>
+<text x="520" y="139" font-size="26" font-weight="bold" fill="white" text-anchor="middle" font-family="DejaVu Sans, Verdana, Arial, sans-serif" >G</text>
+<text x="566" y="135" font-size="12" font-weight="bold" fill="#1B1F24" text-anchor="start" font-family="DejaVu Sans, Verdana, Arial, sans-serif" >Office (G)</text>
+<circle cx="860" cy="250" r="36" fill="#1B1F24"/>
+<text x="860" y="259" font-size="26" font-weight="bold" fill="white" text-anchor="middle" font-family="DejaVu Sans, Verdana, Arial, sans-serif" >A</text>
+<text x="860" y="308" font-size="12" font-weight="bold" fill="#1B1F24" text-anchor="middle" font-family="DejaVu Sans, Verdana, Arial, sans-serif" >Driver A</text>
+<circle cx="840" cy="570" r="36" fill="#1B1F24"/>
+<text x="840" y="579" font-size="26" font-weight="bold" fill="white" text-anchor="middle" font-family="DejaVu Sans, Verdana, Arial, sans-serif" >B</text>
+<text x="840" y="628" font-size="12" font-weight="bold" fill="#1B1F24" text-anchor="middle" font-family="DejaVu Sans, Verdana, Arial, sans-serif" >Driver B</text>
+<circle cx="520" cy="740" r="36" fill="#1B1F24"/>
+<text x="520" y="749" font-size="26" font-weight="bold" fill="white" text-anchor="middle" font-family="DejaVu Sans, Verdana, Arial, sans-serif" >E</text>
+<text x="520" y="798" font-size="12" font-weight="bold" fill="#1B1F24" text-anchor="middle" font-family="DejaVu Sans, Verdana, Arial, sans-serif" >Fare collector E</text>
+<circle cx="180" cy="570" r="36" fill="#1B1F24"/>
+<text x="180" y="579" font-size="26" font-weight="bold" fill="white" text-anchor="middle" font-family="DejaVu Sans, Verdana, Arial, sans-serif" >C</text>
+<text x="180" y="628" font-size="12" font-weight="bold" fill="#1B1F24" text-anchor="middle" font-family="DejaVu Sans, Verdana, Arial, sans-serif" >Driver C</text>
+<circle cx="160" cy="250" r="36" fill="#1B1F24"/>
+<text x="160" y="259" font-size="26" font-weight="bold" fill="white" text-anchor="middle" font-family="DejaVu Sans, Verdana, Arial, sans-serif" >D</text>
+<text x="160" y="308" font-size="12" font-weight="bold" fill="#1B1F24" text-anchor="middle" font-family="DejaVu Sans, Verdana, Arial, sans-serif" >Driver D</text>
+<rect x="24" y="680" width="320" height="130" rx="10" fill="#F4F6F8" stroke="#D5DAE1"/>
+<text x="38" y="702" font-size="12" font-weight="bold" fill="#1B1F24" text-anchor="start" font-family="DejaVu Sans, Verdana, Arial, sans-serif" >Look-alikes that must NOT be linked</text>
+<text x="38" y="722" font-size="11" font-weight="normal" fill="#1B1F24" text-anchor="start" font-family="DejaVu Sans, Verdana, Arial, sans-serif" >✕ C's account …0000007… (1 digit off)</text><text x="38" y="739" font-size="11" font-weight="normal" fill="#1B1F24" text-anchor="start" font-family="DejaVu Sans, Verdana, Arial, sans-serif" >✕ 5-word phrase "si no pagas ya sabes" (D, E)</text><text x="38" y="756" font-size="11" font-weight="normal" fill="#1B1F24" text-anchor="start" font-family="DejaVu Sans, Verdana, Arial, sans-serif" >✕ "Comas" the same week (A, E)</text><text x="38" y="773" font-size="11" font-weight="normal" fill="#1B1F24" text-anchor="start" font-family="DejaVu Sans, Verdana, Arial, sans-serif" >✕ App labels and the chat encryption notice</text><text x="38" y="790" font-size="11" font-weight="normal" fill="#1B1F24" text-anchor="start" font-family="DejaVu Sans, Verdana, Arial, sans-serif" >✕ Plates of the owners; the people's own phones</text>
+</svg>
