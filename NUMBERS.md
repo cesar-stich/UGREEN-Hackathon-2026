@@ -63,7 +63,14 @@ Links are in [`docs/13-credits-and-licenses.md`](docs/13-credits-and-licenses.md
 
 **Two different “93” figures exist.** 93 deaths is also the Public Ministry's count for August 2024 to December 2025. This repository only uses the 2026 count (1 January to 27 October 2026) and always says which one.
 
-## 4. Numbers we do not use, and why
+## 4. The hackathon (cited, checked on 16 December 2026)
+
+| Figure | Value | Source |
+|---|---|---|
+| Participants | **2,900** | The [hackathon page on Devpost](https://ugreenhackathon.devpost.com/) (“2900 participants”) |
+| Finalists | **30**, this project among them | The official finalist announcement (30 Devpost usernames, listed alphabetically); the rules allow “up to 30 Finalists” |
+
+## 5. Numbers we do not use, and why
 
 | Number | Why not |
 |---|---|
@@ -74,4 +81,4 @@ Links are in [`docs/13-credits-and-licenses.md`](docs/13-credits-and-licenses.md
 | 19 or 49 files as the size of the test | 19 is a planned quick test with only B and C; 49 counts the route file. Neither describes what ran: 48 evidence files, six cards, one company report |
 | “Nothing left the NAS” | Plausible, because everything ran on the NAS's own experts, but nobody monitored the network. We say “the Skill sends nothing outside the NAS” (it has no step that does) |
 | “20 sentences in five years”, “80 % of companies are extorted” | No source supports them. A transport guild did say that 100 % of its companies are extorted: that is a statement by the people affected, not a measurement |
-| Rank among finalists or number of participants | Not ours to state. The official finalist list is on the [hackathon page on Devpost](https://ugreenhackathon.devpost.com/) |
+| A rank among the finalists | There is none to give: finalists are listed alphabetically, and winners are chosen by the Round 2 judging |

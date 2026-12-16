@@ -4,9 +4,11 @@
 
 ### Evidence in. Verifiable facts out.
 
+🏆 **One of the 30 finalists of the [UGREEN Hackathon 2026 on AI NAS](https://ugreenhackathon.devpost.com/), out of 2,900 participants on Devpost.**
+
 An AI Skill for the **UGREEN AI NAS** that gathers the extortion threats bus workers already have on their phones,<br>seals every file with a **SHA-256 fingerprint**, and shows what different workers' cases have in common.
 
-[![UGREEN Hackathon 2026 on AI NAS: finalist](https://img.shields.io/badge/UGREEN%20Hackathon%202026-finalist-E5322D?style=flat-square)](https://ugreenhackathon.devpost.com/)
+[![UGREEN Hackathon 2026 on AI NAS: top 30 finalist of 2,900 participants](https://img.shields.io/badge/UGREEN%20Hackathon%202026-Top%2030%20finalist%20of%202%2C900-E5322D?style=flat-square)](https://ugreenhackathon.devpost.com/)
 [![Skill extorsion-case 1.0.8](https://img.shields.io/badge/Skill-extorsion--case%201.0.8-1F7AE0?style=flat-square)](release/README.md)
 [![Run on a real NAS](https://img.shields.io/badge/run%20on-a%20real%20NAS-2EA043?style=flat-square)](nas-validation/README.md)
 [![Checks](https://github.com/cesar-stich/UGREEN-Hackathon-2026/actions/workflows/check-skill.yml/badge.svg)](https://github.com/cesar-stich/UGREEN-Hackathon-2026/actions/workflows/check-skill.yml)
