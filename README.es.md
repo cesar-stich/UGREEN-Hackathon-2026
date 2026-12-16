@@ -60,7 +60,7 @@ Una corrida completa con un caso **sintético**: 6 personas, 48 archivos de prue
 - Un alias se asignó a las personas equivocadas.
 - Los audios estaban en inglés porque el transcriptor del NAS de prueba no ofrecía español.
 
-Detalle completo: [`NUMBERS.md`](NUMBERS.md) y [la página principal](README.md#what-happened-on-the-real-nas).
+Detalle completo: [`NUMBERS.md`](NUMBERS.md) y [la página principal](README.md#results-on-a-real-nas).
 
 ## Cómo comprobarlo
 
