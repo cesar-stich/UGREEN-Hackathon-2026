@@ -6,7 +6,7 @@
 
 ### Entran pruebas. Salen hechos verificables.
 
-🏆 **Uno de los 30 finalistas del [UGREEN Hackathon 2026 on AI NAS](https://ugreenhackathon.devpost.com/), entre 2,900 participantes en Devpost.**
+🏆 **Uno de los 30 finalistas del [UGREEN Hackathon 2026 on AI NAS](https://ugreenhackathon.devpost.com/), entre 2,900 participantes en Devpost.**<br>⏳ *Los ganadores aún no se anuncian: Devpost dice “Winners announced soon”.*
 
 **Un Skill para el NAS con IA de UGREEN que reúne las amenazas de extorsión que los trabajadores de una línea de buses ya tienen en el celular, sella cada archivo con una huella digital y muestra lo que los casos de distintos trabajadores tienen en común.**
 

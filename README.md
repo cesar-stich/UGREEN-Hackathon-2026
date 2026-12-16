@@ -4,7 +4,7 @@
 
 ### Evidence in. Verifiable facts out.
 
-🏆 **One of the 30 finalists of the [UGREEN Hackathon 2026 on AI NAS](https://ugreenhackathon.devpost.com/), out of 2,900 participants on Devpost.**
+🏆 **One of the 30 finalists of the [UGREEN Hackathon 2026 on AI NAS](https://ugreenhackathon.devpost.com/), out of 2,900 participants on Devpost.**<br>⏳ *Winners not announced yet: Devpost says “Winners announced soon”.*
 
 An AI Skill for the **UGREEN AI NAS** that gathers the extortion threats bus workers already have on their phones,<br>seals every file with a **SHA-256 fingerprint**, and shows what different workers' cases have in common.
 
