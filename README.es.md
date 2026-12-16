@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/cover.png" alt="Extortion Case Hub" width="100%">
+<a href="https://www.youtube.com/watch?v=WGgdaeP7E9A"><img src="docs/assets/cover.jpg" alt="Extortion Case Hub: an AI skill for the UGREEN NAS. Lima bus workers, one place to link their threats. Click to watch the demo recorded on a real NAS" width="100%"></a>
 
 # Extortion Case Hub
 
@@ -8,7 +8,7 @@
 
 **Un Skill para el NAS con IA de UGREEN que reúne las amenazas de extorsión que los trabajadores de una línea de buses ya tienen en el celular, sella cada archivo con una huella digital y muestra lo que los casos de distintos trabajadores tienen en común.**
 
-[English version](README.md) · [Ver el video](https://www.youtube.com/watch?v=B6kiRHxtdFo) · [Todas las cifras, con su fuente](NUMBERS.md) · [Guía para el gerente](guias/guia-gerente.md) · [Guía para el trabajador](guias/guia-trabajador.md)
+[English version](README.md) · [Ver el video](https://www.youtube.com/watch?v=WGgdaeP7E9A) · [Todas las cifras, con su fuente](NUMBERS.md) · [Guía para el gerente](guias/guia-gerente.md) · [Guía para el trabajador](guias/guia-trabajador.md)
 
 </div>
 
@@ -20,7 +20,7 @@
 - **Qué hace.** En el NAS de la propia empresa, lee las pruebas de cada trabajador archivo por archivo, **sella cada archivo con su huella SHA-256**, arma una ficha por persona y luego junta las fichas para mostrar **datos compartidos**: la misma cuenta de cobro, el mismo archivo, el mismo alias.
 - **Qué nunca hace.** No acusa, no nombra sospechosos, no contacta a nadie ni presenta denuncias. Una coincidencia es **un dato, no una prueba** de quién lo hizo. No guarda nada sin que el NAS pida permiso. **El trabajador decide** qué hacer con el informe.
 
-[![Video final en YouTube, grabado en el NAS real](https://img.youtube.com/vi/B6kiRHxtdFo/hqdefault.jpg)](https://www.youtube.com/watch?v=B6kiRHxtdFo)
+[![Video final en YouTube, grabado en el NAS real](https://img.youtube.com/vi/WGgdaeP7E9A/hqdefault.jpg)](https://www.youtube.com/watch?v=WGgdaeP7E9A)
 
 ## Instalarlo con una frase
 

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/cover.png" alt="Extortion Case Hub" width="100%">
+<a href="https://www.youtube.com/watch?v=WGgdaeP7E9A"><img src="docs/assets/cover.jpg" alt="Extortion Case Hub: an AI skill for the UGREEN NAS. Lima bus workers, one place to link their threats. Click to watch the demo recorded on a real NAS" width="100%"></a>
 
 # Extortion Case Hub
 
@@ -62,9 +62,9 @@ It never accuses, names suspects, contacts anyone or files a complaint. A match 
 
 <div align="center">
 
-[![Final demo video on YouTube, recorded on the real UGREEN AI NAS](https://img.youtube.com/vi/B6kiRHxtdFo/hqdefault.jpg)](https://www.youtube.com/watch?v=B6kiRHxtdFo)
+[![Final demo video on YouTube, recorded on the real UGREEN AI NAS](https://img.youtube.com/vi/WGgdaeP7E9A/hqdefault.jpg)](https://www.youtube.com/watch?v=WGgdaeP7E9A)
 
-**[▶ Watch the final demo on YouTube](https://www.youtube.com/watch?v=B6kiRHxtdFo)**: recorded on the real UGREEN AI NAS, with a synthetic test case.
+**[▶ Watch the final demo on YouTube](https://www.youtube.com/watch?v=WGgdaeP7E9A)**: recorded on the real UGREEN AI NAS, with a synthetic test case.
 
 </div>
 
